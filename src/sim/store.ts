@@ -70,6 +70,8 @@ interface SimState {
   finalDx: string | null;
   /** Seme casuale della partita: l'ordine delle risposte cambia a ogni partita. */
   seed: number;
+  /** Contatore che forza il rimontaggio della fase dopo un salto di debug. */
+  rev: number;
 
   start: (c: SimCase) => void;
   stage: () => Stage | null;
@@ -91,6 +93,20 @@ interface SimState {
   showModal: (m: SimModal) => void;
   closeModal: () => void;
   chooseFinalDx: (id: string) => void;
+  /** Debug: torna all'ingresso della fase i, ripristinando lo stato di allora. */
+  debugGoto: (i: number) => void;
+  /** Debug: fasi per cui esiste un'istantanea (raggiunte in questa partita). */
+  debugReached: () => number[];
+}
+
+/** Campi di gioco salvati all'ingresso di ogni fase (modalità debug). */
+const SNAP_KEYS = ['stageIdx', 'stageStart', 'clock', 'phys', 'therapy', 'history', 'log', 'results', 'findings', 'asked', 'score', 'spent', 'flags', 'done', 'finalDx'] as const;
+type Snap = Pick<SimState, (typeof SNAP_KEYS)[number]>;
+let snaps: Snap[] = [];
+function takeSnap(s: SimState) {
+  const o = {} as Record<string, unknown>;
+  for (const k of SNAP_KEYS) o[k] = structuredClone(s[k]);
+  snaps[s.stageIdx] = o as Snap;
 }
 
 const EMPTY_PHYS: Phys = {
@@ -118,8 +134,10 @@ export const useSim = create<SimState>((set, get) => ({
   done: {},
   finalDx: null,
   seed: 0,
+  rev: 0,
 
   start: (c) => {
+    snaps = [];
     set({
       caseDef: c,
       stageIdx: 0,
@@ -140,6 +158,7 @@ export const useSim = create<SimState>((set, get) => ({
   finalDx: null,
       seed: Math.floor(Math.random() * 2 ** 32),
     });
+    takeSnap(get());
   },
 
   stage: () => {
@@ -176,6 +195,9 @@ export const useSim = create<SimState>((set, get) => ({
     const nextStage = caseDef.stages[stageIdx + 1];
     if (nextStage.skipMin) get().advance(nextStage.skipMin);
     set({ stageIdx: stageIdx + 1, stageStart: get().clock });
+    // le fasi successive alla nuova non valgono più (dopo un ritorno indietro)
+    snaps.length = stageIdx + 1;
+    takeSnap(get());
   },
 
   advance: (min) => {
@@ -365,6 +387,12 @@ export const useSim = create<SimState>((set, get) => ({
   setFlag: (f) => set((s) => ({ flags: { ...s.flags, [f]: true } })),
   showModal: (m) => set({ modal: m }),
   closeModal: () => set({ modal: null }),
+  debugGoto: (i) => {
+    const snap = snaps[i];
+    if (!snap) return;
+    set({ ...structuredClone(snap), modal: null, rev: get().rev + 1 });
+  },
+  debugReached: () => snaps.flatMap((s, i) => (s ? [i] : [])),
   chooseFinalDx: (id) => {
     const s = get();
     const c = s.caseDef;

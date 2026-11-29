@@ -36,6 +36,49 @@ function StageView({ stage }: { stage: Stage }) {
   }
 }
 
+/** Modalità debug: si attiva aprendo l'app con ?debug nell'indirizzo. */
+const DEBUG = new URLSearchParams(window.location.search).has('debug');
+
+/** Pannello di debug: salta tra le fasi già raggiunte, ripristinando lo stato di allora. */
+function DebugPanel() {
+  const c = useSim((s) => s.caseDef);
+  const stageIdx = useSim((s) => s.stageIdx);
+  const [open, setOpen] = useState(false);
+  if (!c) return null;
+  const reached = new Set(useSim.getState().debugReached());
+  const { debugGoto, next } = useSim.getState();
+  return (
+    <div className={`s-debug ${open ? 'open' : ''}`}>
+      <div className="s-debug-nav">
+        <button className="s-debug-toggle" onClick={() => setOpen(!open)} title="Elenco delle fasi">
+          🐞 {stageIdx + 1}/{c.stages.length} {open ? '▾' : '▸'}
+        </button>
+        <button disabled={!reached.has(stageIdx - 1)} onClick={() => debugGoto(stageIdx - 1)} title="Fase precedente">◂</button>
+        <button onClick={() => debugGoto(stageIdx)} title="Ricomincia la fase corrente">↺</button>
+        <button disabled={stageIdx >= c.stages.length - 1} onClick={() => next()} title="Fase successiva">▸</button>
+      </div>
+      {open && (
+        <>
+          <ol className="s-debug-list">
+            {c.stages.map((st, i) => (
+              <li key={st.id}>
+                <button
+                  className={i === stageIdx ? 'cur' : ''}
+                  disabled={!reached.has(i)}
+                  onClick={() => debugGoto(i)}
+                  title={reached.has(i) ? 'Torna a questa fase' : 'Fase non ancora raggiunta'}
+                >
+                  <small>{st.phase}</small> {st.title}
+                </button>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function SimScreen() {
   const c = useSim((s) => s.caseDef);
   const stageIdx = useSim((s) => s.stageIdx);
@@ -43,6 +86,7 @@ export function SimScreen() {
   const spent = useSim((s) => s.spent);
   const modal = useSim((s) => s.modal);
   const results = useSim((s) => s.results);
+  const rev = useSim((s) => s.rev);
   const [recordOpen, setRecordOpen] = useState(false);
   // referti già visti aprendo la cartella: il badge mostra solo i nuovi
   const [seen, setSeen] = useState(0);
@@ -92,10 +136,11 @@ export function SimScreen() {
           <PatientBanner onOpenRecord={openRecord} />
         </aside>
         <main className="s-main">
-          <StageView key={stage.id} stage={stage} />
+          <StageView key={`${stage.id}-${rev}`} stage={stage} />
         </main>
       </div>
       {recordOpen && <ClinicalRecord onClose={() => setRecordOpen(false)} />}
+      {DEBUG && <DebugPanel />}
       <ClinicVisit />
       {modal && (
         <div className="s-modal-backdrop">

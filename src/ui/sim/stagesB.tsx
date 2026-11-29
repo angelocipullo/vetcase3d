@@ -10,6 +10,7 @@ import { Continue, ResultView, stableShuffle, StageHeader, TrendChart } from './
 import { CtViewer } from './imagingGames';
 import { MENTOR } from '../../sim/cast';
 import { SpeechBubble } from './rpg';
+import { BibButton } from './stagesA';
 import { num } from '../../sim/format';
 
 const KCL_STEPS = [0, 20, 28, 40, 60, 80];
@@ -444,6 +445,9 @@ export function DebriefView({ stage }: { stage: DebriefStage }) {
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <div className="s-info-row">
+          <BibButton />
+        </div>
       </section>
 
       {!c.generated && (

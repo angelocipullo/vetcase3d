@@ -206,6 +206,17 @@ export interface QuizStage extends StageBase {
   explanation: string;
   /** Effetti applicati SEMPRE dopo la risposta (la "strada corretta" che il caso prende comunque). */
   after?: Effect[];
+  /** Scheda di approfondimento aperta dal bottone (i) sotto la domanda. */
+  info?: InfoCard;
+}
+
+export interface InfoCard {
+  title: string;
+  /** Paragrafi; un paragrafo che inizia con "• " diventa una voce di elenco. */
+  body: string[];
+  /** Mostra la tabella della scala del potassio. */
+  kScale?: boolean;
+  sources?: string[];
 }
 
 export interface InterviewQuestion {

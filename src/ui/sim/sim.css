@@ -690,3 +690,49 @@
 .sim .s-legend .good { background: #d3f9d8; }
 .sim .s-legend .bad { background: #ffe3e3; }
 .sim .s-legend .missed { background: #fff3bf; }
+
+/* ======================================================= modalità debug (?debug) */
+.s-debug {
+  position: fixed; left: 10px; bottom: 10px; z-index: 60; width: 260px; max-width: calc(100vw - 20px);
+  max-height: 70vh; display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  background: #1d1b2cee; color: #fff; border-radius: 12px; box-shadow: 0 4px 16px #0006;
+  font: 600 12px/1.3 Nunito, system-ui, sans-serif;
+}
+.s-debug:not(.open) { width: auto; padding: 5px; }
+.sim .s-debug button { font: inherit; cursor: pointer; border: 0; border-radius: 8px; }
+.sim .s-debug-nav .s-debug-toggle { background: #ff6b6b; color: #fff; padding: 6px 10px; flex: none; }
+.s-debug-nav { display: flex; gap: 6px; }
+.sim .s-debug-nav button { flex: 1; min-width: 34px; background: #ffd43b; color: #1d1b2c; padding: 6px; font-weight: 800; }
+.sim .s-debug button:disabled { background: #3d3a55; color: #9d9ab8; cursor: not-allowed; }
+.s-debug-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.sim .s-debug-list button { width: 100%; text-align: left; background: #2e2b45; color: #fff; padding: 5px 8px; }
+.sim .s-debug-list button.cur { background: #ffd43b; color: #1d1b2c; }
+.s-debug-list small { display: block; opacity: .7; font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+
+/* ======================================================= scheda informativa (i) */
+.sim .s-info-btn {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 8px;
+  padding: 4px 10px 4px 4px; border: 0; border-radius: 999px; cursor: pointer;
+  background: #fff8e1; color: #1d1b2c; font: 700 13px/1.2 Nunito, system-ui, sans-serif;
+  box-shadow: 0 0 0 2px #1d1b2c;
+}
+.sim .s-info-btn i {
+  display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: #1c7ed6; color: #fff; font: italic 800 13px/1 Georgia, serif;
+}
+.sim .s-info-btn:hover { background: #ffe066; }
+.s-modal.s-info { max-width: 560px; max-height: 85vh; overflow-y: auto; text-align: left; display: block; }
+.s-modal.s-info h3 { margin: 0 0 8px; }
+.s-modal.s-info p, .s-modal.s-info li { font-size: 14px; line-height: 1.45; margin: 6px 0; }
+.s-modal.s-info ul { margin: 4px 0 8px; padding-left: 20px; }
+.s-info-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+.s-info-table th, .s-info-table td { border: 1px solid #1d1b2c33; padding: 5px 8px; text-align: left; }
+.s-info-table th { background: #ffd43b; }
+.s-modal.s-info .s-info-src { font-size: 11.5px; opacity: .75; }
+.s-modal.s-info .s-btn { margin-top: 8px; }
+.s-info-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 2px 0 8px; }
+.s-info-row .s-info-btn { margin: 0; }
+.sim .s-info-btn.bib i { background: #2b8a3e; font-style: normal; font-family: Nunito, system-ui, sans-serif; }
+.s-modal.s-info .s-bib h4 { margin: 12px 0 4px; font-size: 14px; }
+.s-modal.s-info .s-bib ol { margin: 0; padding-left: 20px; }
+.s-modal.s-info .s-bib li { font-size: 12.5px; line-height: 1.4; margin: 4px 0; }

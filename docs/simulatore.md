@@ -72,6 +72,13 @@ Il modello è didattico e tarato sul caso reale (K⁺ 1,9 → ~2,4 in 24 h con K
 1. Crea `src/sim/cases/<id>.ts` che esporta un `SimCase` (usa `birillo.ts` come modello).
 2. Registralo in `SIM_CASES` (`src/sim/cases/index.ts`). In sviluppo `validateCase` segnala in console gli errori di struttura (id duplicati, quiz senza risposta corretta, esami sconosciuti…).
 3. Per i dati assenti dai documenti, generali coerenti con il quadro e marcali: `source: 'generato'` sul referto, `gen: true` sulla singola riga di un referto misto. In gioco compaiono come "simulato".
+4. Aggiungi le fonti scientifiche dei parametri, dei farmaci, delle terapie e dei protocolli del caso in `src/sim/bibliography.ts` (e collega il caso in `BY_CASE`).
+
+## Bibliografia
+
+Tutte le citazioni stanno in un solo posto, `src/sim/bibliography.ts`. Da lì vengono sia il tasto **(f) Bibliografia** del gioco sia il documento [`docs/BIBLIOGRAFIA.md`](BIBLIOGRAFIA.md), che **si aggiorna da solo**: il plugin in `vite.config.ts` (codice in `scripts/bibliografia.mjs`) lo rigenera all'avvio di `npm run dev`, a ogni salvataggio di `bibliography.ts` e a ogni `npm run build`. A mano: `npm run bibliografia`. Non modificare `docs/BIBLIOGRAFIA.md` direttamente.
+
+Regola: ogni volta che si aggiunge o si cambia un dato clinico (valore di riferimento, dose, protocollo, criterio diagnostico), la sua fonte va aggiunta o verificata in `bibliography.ts`.
 
 Un caso definisce: segnalamento, `disease` (profilo per il modello fisiologico), `initialPhys`, `vitals` (verità per i minigiochi PS), `stages`, `results` (un generatore di referto per esame), `refuse` (quando un esame non si può fare, es. anestesia in paziente instabile), eventuale `ct`, `realCase` e `teaching`.
 

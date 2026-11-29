@@ -93,23 +93,33 @@ export const EMANUELE: SimCase = {
       id: 'anamnesi',
       phase: 'Anamnesi',
       title: 'Anamnesi con la proprietaria',
-      intro: 'Hai tempo per circa 8 domande. Ricostruisci la storia: esordio, diagnosi e terapie precedenti, come ha risposto, cosa mangia.',
-      budget: 8,
+      intro: 'Puoi fare 9 domande. Ricostruisci la storia: esordio, diagnosi e terapie precedenti, come ha risposto, cosa mangia.',
+      budget: 9,
       points: 20,
       questions: [
+        // 9 giuste
         { id: 'esordio', topic: 'Esordio', weight: 'key', source: 'documento', q: 'Quando e come è iniziato tutto?', a: 'A fine giugno: vomitava spesso, aveva diarrea, non mangiava ed era abbattuto.' },
-        { id: 'dieta', topic: 'Dieta', weight: 'key', source: 'documento', q: 'Cosa mangiava prima che si ammalasse e cosa mangia adesso?', a: 'Prima le davo carne cruda. Adesso cucino io: manzo, maiale o pollo, piselli, patate o pasta, carote e broccoli, con un po’ di olio di salmone. Le crocchette medicate, gastrointestinali ed epatiche, non le vuole.' },
-        { id: 'diagnosi', topic: 'Diagnosi precedenti', weight: 'key', source: 'documento', q: 'Che diagnosi le hanno fatto finora, e con quali esami?', a: 'In un’altra clinica le hanno trovato ehrlichia e babesia con il titolo, 1:80 tutte e due. Ha fatto antibiotici e flebo in day hospital. Poi hanno rifatto le analisi per le malattie infettive con la PCR ed erano tutte negative.' },
-        { id: 'cortisone', topic: 'Risposta alle terapie', weight: 'key', source: 'documento', q: 'Ha mai fatto cortisone? Come è andata?', a: 'Sì, ad agosto, per 8–10 giorni di prednisone. Stava molto meglio! Poi a metà agosto è peggiorato ed è stato ricoverato: anemia, infiammazione “di tutti gli organi” e il fegato alto.' },
-        { id: 'terapie', topic: 'Terapie in corso', weight: 'key', source: 'documento', q: 'Che farmaci o integratori prende adesso?', a: 'VSL#3, pantoprazolo, Glutamax e Carobin forte.' },
         { id: 'feci', topic: 'Feci e vomito', weight: 'key', source: 'documento', q: 'Com’è la diarrea adesso? E il vomito?', a: 'Alterna feci molli e diarrea liquida, a volte con sangue rosso vivo. Vomita una o due volte a settimana.' },
+        { id: 'dieta', topic: 'Dieta', weight: 'key', source: 'documento', q: 'Cosa mangiava prima che si ammalasse e cosa mangia adesso?', a: 'Prima gli davo carne cruda. Adesso cucino io: manzo, maiale o pollo, piselli, patate o pasta, carote e broccoli, con un po’ di olio di salmone. Le crocchette medicate, gastrointestinali ed epatiche, non le vuole.' },
+        { id: 'diagnosi', topic: 'Diagnosi precedenti', weight: 'key', source: 'documento', q: 'Che diagnosi gli hanno fatto finora, e con quali esami?', a: 'In un’altra clinica gli hanno trovato ehrlichia e babesia con il titolo, 1:80 tutte e due. Ha fatto antibiotici e flebo in day hospital. Poi hanno rifatto le analisi per le malattie infettive con la PCR ed erano tutte negative.' },
+        { id: 'cortisone', topic: 'Risposta alle terapie', weight: 'key', source: 'documento', q: 'Ha mai fatto il cortisone? Come ha risposto?', a: 'Sì, ad agosto, per 8–10 giorni di prednisone. Stava molto meglio! Poi a metà agosto è peggiorato ed è stato ricoverato: anemia, infiammazione “di tutti gli organi” e il fegato alto.' },
+        { id: 'terapie', topic: 'Terapie in corso', weight: 'key', source: 'documento', q: 'Che farmaci o integratori prende adesso?', a: 'VSL#3, pantoprazolo, Glutamax e Carobin forte.' },
         { id: 'allergie', topic: 'Reazioni avverse', weight: 'key', source: 'documento', q: 'Ha mai avuto reazioni a farmaci?', a: 'Sì, durante la flebo ha avuto una reazione alle vitamine del gruppo B in vena.' },
-        { id: 'analisi', topic: 'Esami precedenti', weight: 'useful', source: 'documento', q: 'Cosa mostravano le analisi e l’ecografia fatte altrove?', a: 'A luglio anemia lieve, globuli bianchi alti e piastrine basse; l’ecografia diceva intestino infiammato, fegato grasso e un problema ai reni, glomerulonefrite. Dopo il cortisone era ancora anemica, con le transaminasi alte, e una volta aveva il calcio bassissimo.' },
+        { id: 'linfonodi', topic: 'Linfonodi', weight: 'key', source: 'generato', q: 'Ha notato gonfiori sotto la gola, davanti alle spalle o dietro le ginocchia?', a: 'Non ci ho fatto caso… forse sotto la gola è un po’ gonfio.' },
+        { id: 'vettori', topic: 'Zecche e profilassi', weight: 'key', source: 'generato', q: 'Gli ha mai trovato zecche? Fa la profilassi contro zecche e pappataci?', a: 'Gli metto la fialetta antiparassitaria; quest’estate però gli ho tolto qualche zecca.' },
+        // 4 consigliate
+        { id: 'analisi', topic: 'Esami precedenti', weight: 'useful', source: 'documento', q: 'Cosa mostravano le analisi e l’ecografia fatte altrove?', a: 'A luglio anemia lieve, globuli bianchi alti e piastrine basse; l’ecografia diceva intestino infiammato, fegato grasso e un problema ai reni, glomerulonefrite. Dopo il cortisone era ancora anemico, con le transaminasi alte, e una volta aveva il calcio bassissimo.' },
         { id: 'appetito', topic: 'Grandi funzioni', weight: 'useful', source: 'documento', q: 'Mangia volentieri? Beve e urina normalmente?', a: 'La dieta cotta la mangia con abbastanza appetito. Beve e fa pipì come sempre.' },
-        { id: 'profilassi', topic: 'Profilassi', weight: 'useful', source: 'documento', q: 'È vaccinato? Fa l’antiparassitario?', a: 'È vaccinato e gli metto la fialetta antiparassitaria.' },
-        { id: 'ambiente', topic: 'Ambiente', weight: 'useful', source: 'documento', q: 'Dove vive?', a: 'In città, in appartamento.' },
+        { id: 'vaccini', topic: 'Vaccinazioni', weight: 'useful', source: 'documento', q: 'È vaccinato?', a: 'Sì, è in regola con i vaccini.' },
+        { id: 'ambiente', topic: 'Ambiente e viaggi', weight: 'useful', source: 'generato', q: 'Dove vive? Ha viaggiato in zone di campagna o al Sud?', a: 'In città, in appartamento. Ad agosto siamo stati una settimana in campagna.' },
+        // 7 sbagliate
         { id: 'nome', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Chi ha scelto il nome?', a: 'Mia figlia, ha visto un cartone animato.' },
         { id: 'pettorina', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Usa collare o pettorina?', a: 'La pettorina, tira tantissimo!' },
+        { id: 'parco', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Va d’accordo con gli altri cani al parco?', a: 'Sì, è un giocherellone.' },
+        { id: 'educazione', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Ha fatto un corso di educazione?', a: 'Sì, da cucciolo, qualche lezione.' },
+        { id: 'dorme', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Dove dorme di notte?', a: 'Nella sua cuccia in salotto, ma spesso finisce sul divano.' },
+        { id: 'bagno', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Gli fate il bagno spesso?', a: 'Una volta al mese, più o meno.' },
+        { id: 'gioco', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Ha un gioco preferito?', a: 'Una corda da tirare, la distrugge ogni volta!' },
       ],
     },
     {
@@ -188,7 +198,7 @@ export const EMANUELE: SimCase = {
         { id: 'd', text: 'Da malattia renale cronica', score: 0, feedback: 'Possibile in teoria (storia di glomerulonefrite), ma serve azotemia: il biochimico non la mostra.' },
       ],
       explanation:
-        'Anemia non rigenerativa nel cane: infiammazione cronica, malattia renale, endocrinopatie, malattie del midollo (mieloftisi, neoplasie) e anemia immunomediata contro i precursori (PIMA). *Reticolociti simulati: il referto reale del 25/09 non li riporta; la visita del 29/09 descrive l’anemia come non rigenerativa.',
+        'Anemia non rigenerativa nel cane: infiammazione cronica, malattia renale, endocrinopatie, malattie del midollo (mieloftisi, neoplasie) e anemia immunomediata contro i precursori (PIMA).',
     },
     {
       kind: 'quiz',
@@ -238,7 +248,7 @@ export const EMANUELE: SimCase = {
         { id: 'trombo', text: 'Valutare una tromboprofilassi (es. clopidogrel)', score: 1, feedback: 'L’anemia immunomediata ha un rischio tromboembolico importante.' },
         { id: 'controlli', text: 'Emocromo con reticolociti ogni 7–10 giorni', score: 1, feedback: 'Serve a vedere quando l’anemia diventa rigenerativa e a dosare l’immunosoppressione.' },
         { id: 'dieta', text: 'Dieta casalinga cotta, bilanciata da un nutrizionista (minerali e vitamine)', score: 1, feedback: 'È ciò che è stato fatto: una dieta casalinga non integrata è quasi sempre carente.' },
-        { id: 'olio', text: 'Olio di salmone, mezzo cucchiaino a pasto', score: 1, feedback: 'Indicazione reale della visita nutrizionale: fonte di omega-3.' },
+        { id: 'olio', text: 'Olio di salmone, mezzo cucchiaino a pasto', score: 1, feedback: 'Fonte di omega-3, utile nella dieta casalinga.' },
         { id: 'crudo', text: 'Tornare alla carne cruda, più “naturale”', score: 0, feedback: 'In un cane immunodepresso la carne cruda aumenta il rischio di Salmonella e altri patogeni.' },
         { id: 'vitb', text: 'Vitamine del gruppo B in vena per l’anemia', score: 0, feedback: 'Ha già avuto una reazione avversa e non c’è carenza dimostrata.' },
         { id: 'trasf', text: 'Trasfusione immediata', score: 0, feedback: 'Emanuele è vigile, normocardico e compensato: oggi la trasfusione non è indicata.' },
@@ -252,7 +262,7 @@ export const EMANUELE: SimCase = {
       phase: 'Follow-up',
       title: 'Tre settimane dopo',
       context:
-        'Emocromi reali di controllo. 14/10: HCT 22,2%, leucociti 39,5 K/µL (neutrofili 32,8, monociti 3,2), PLT 115. 21/10: HCT 24,0%, reticolociti 152 K/µL (↑), emoglobina reticolocitaria 20,2 pg (↓), PLT 91. 30/10: HCT 30,1%, reticolociti 133 K/µL, leucociti 11,5, PLT 184.',
+        'Emocromi di controllo. 14/10: HCT 22,2%, leucociti 39,5 K/µL (neutrofili 32,8, monociti 3,2), PLT 115. 21/10: HCT 24,0%, reticolociti 152 K/µL (↑), emoglobina reticolocitaria 20,2 pg (↓), PLT 91. 30/10: HCT 30,1%, reticolociti 133 K/µL, leucociti 11,5, PLT 184.',
       question: 'Cosa ti dicono reticolociti ed emoglobina reticolocitaria del 21/10?',
       points: 10,
       options: [
@@ -309,7 +319,7 @@ export const EMANUELE: SimCase = {
         row('Amilasi', 820, 'U/L', 300, 1500, true),
         row('Lipasi DGGR', 64, 'U/L', null, 120, true),
       ],
-      conclusion: 'Aumento degli enzimi epatici e lieve iperglobulinemia (dati del referto reale; i singoli valori sono simulati). Funzione renale e calcio nella norma, amilasi e lipasi DGGR nella norma.',
+      conclusion: 'Aumento degli enzimi epatici e lieve iperglobulinemia Funzione renale e calcio nella norma, amilasi e lipasi DGGR nella norma.',
     }),
     coombs: () => ({
       title: 'Test di Coombs diretto',
@@ -355,7 +365,7 @@ export const EMANUELE: SimCase = {
       title: 'Profilo coagulativo di base',
       source: 'misto',
       rows: [row('PT', 7.4, 's', 6, 9, true), row('aPTT', 13.2, 's', 10, 16, true), row('Fibrinogeno', 310, 'mg/dL', 150, 400, true)],
-      conclusion: 'Esito negativo (nella norma), come da referto reale; valori numerici simulati.',
+      conclusion: 'Esito negativo (nella norma).',
     }),
     urine: () => ({
       title: 'Esame urine (cistocentesi) + UPC',
