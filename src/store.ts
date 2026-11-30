@@ -7,6 +7,7 @@ import { handModelAvailable } from './three/HandModel';
 import { SIM_CASES } from './sim/cases';
 import { useSim } from './sim/store';
 import type { SimPatient, SpriteSpec, VitalId, VitalTruth } from './sim/types';
+import { isFemale } from './sim/format';
 
 /** Auscultazione: millisecondi di ascolto su cuore e polmoni e risposta data. */
 export interface Auscult {
@@ -186,7 +187,7 @@ export const useGame = create<GameState>((set, get) => ({
   setTool: (t) => {
     const s = get();
     if (t === Tool.Syringe && s.stress > 80) {
-      s.showToast(`${s.visit?.patient.name ?? 'Il paziente'} è troppo agitato. Prima qualche coccola!`);
+      s.showToast(`${s.visit?.patient.name ?? 'Il paziente'} è troppo ${s.visit && isFemale(s.visit.patient) ? 'agitata' : 'agitato'}. Prima qualche coccola!`);
       return;
     }
     set({ tool: t, placed: false, thermo: freshThermo(), syringe: t === Tool.Syringe ? freshSyringe() : s.syringe });

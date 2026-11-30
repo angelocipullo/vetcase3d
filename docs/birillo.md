@@ -1,6 +1,6 @@
-# Raffaele: dati reali e dati generati
+# Giusy: dati reali e dati generati
 
-Caso reale anonimizzato: gatto comune europeo, maschio castrato, 7 anni, 5 kg (nome di fantasia; ospedale veterinario universitario, 16/06–24/07/2026).
+Caso reale anonimizzato: gatta comune europea, femmina sterilizzata, 7 anni, 5 kg (nome di fantasia; ospedale veterinario universitario, 16/06–24/07/2026).
 I PDF originali contengono dati personali del proprietario e non sono versionati: i nomi dei file citati sotto si riferiscono alla copia locale.
 Diagnosi finale: **iperaldosteronismo primario (sindrome di Conn)** da neoplasia del surrene sinistro (TC 22/07).
 

@@ -4,6 +4,7 @@ import { audio } from '../audio/engine';
 import { preloadScene } from '../three/preload';
 import { SoundToggle } from './SoundToggle';
 import { SIM_CASES } from '../sim/cases';
+import { speciesLabel } from '../sim/format';
 import { PixelSprite } from './sim/rpg';
 import { ClinicScene } from './TitleScene';
 
@@ -92,7 +93,7 @@ export function TitleScreen() {
                     </span>
                     <span className="lobby-info">
                       <b>
-                        {c.patient.name} <small>{c.patient.species} {c.patient.breed.toLowerCase()}, {c.patient.age}</small>
+                        {c.patient.name} <small>{speciesLabel(c.patient)} {c.patient.breed.toLowerCase()}, {c.patient.age}</small>
                       </b>
                       <span className="lobby-title">{c.title}</span>
                       <span className={`lobby-meta d${c.difficulty}`}>

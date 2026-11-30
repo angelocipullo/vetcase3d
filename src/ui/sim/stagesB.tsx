@@ -10,6 +10,7 @@ import { Continue, ResultView, stableShuffle, StageHeader, TrendChart } from './
 import { CtViewer } from './imagingGames';
 import { MENTOR } from '../../sim/cast';
 import { SpeechBubble } from './rpg';
+import { BibButton } from './stagesA';
 import { num } from '../../sim/format';
 
 const KCL_STEPS = [0, 20, 28, 40, 60, 80];
@@ -444,22 +445,19 @@ export function DebriefView({ stage }: { stage: DebriefStage }) {
             <li key={t}>{t}</li>
           ))}
         </ul>
+        <div className="s-info-row">
+          <BibButton />
+        </div>
       </section>
 
-      {c.generated ? (
+      {!c.generated && (
         <section className="s-card">
-          <h4>Origine del caso</h4>
-          <p className="s-muted">Caso interamente generato a scopo didattico: tutti i dati sono simulati, in modo coerente con il quadro clinico.</p>
-        </section>
-      ) : (
-        <section className="s-card">
-          <h4>Il caso reale</h4>
+          <h4>Come è andata</h4>
           <ol className="s-real">
             {c.realCase.map((r) => (
               <li key={r.date}><b>{r.date}</b> {r.text}</li>
             ))}
           </ol>
-          <p className="s-muted">I dati marcati “simulato” non sono nella documentazione originale e sono stati generati in modo coerente con il quadro clinico.</p>
         </section>
       )}
 

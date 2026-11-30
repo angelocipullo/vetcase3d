@@ -9,6 +9,7 @@ import {
   AbgStage,
   DialogueLine,
   ExamId,
+  InfoCard,
   InterviewQuestion,
   InterviewStage,
   NarrativeStage,
@@ -25,6 +26,8 @@ import { Actor, DialogueBox, RpgMenu, RpgScene, SpeechBubble, voiceFor } from '.
 import { EcoFastGame, FundusGame } from './imagingGames';
 import { DopplerGame, LocGame, MucousGame, prelievoErrorLabel, PulseGame, RespGame, ThermoGame, TrcGame } from './vitalGames';
 import { num as itNum } from '../../sim/format';
+import { K_SCALE } from '../../sim/protocols';
+import { bibliographyFor } from '../../sim/bibliography';
 
 /* ================================================================ narrativa */
 function linesFor(stage: NarrativeStage, ctx: ReturnType<typeof useSimCtx>): DialogueLine[] {
@@ -152,11 +155,18 @@ export function QuizView({ stage }: { stage: QuizStage }) {
           <span className="rpg-score">+{result.pts} punti</span>
         </DialogueBox>
       )}
+      {stage.info && (
+        <div className="s-info-row">
+          <InfoButton info={stage.info} />
+          <BibButton />
+        </div>
+      )}
       {(!typing || result) && (
         <RpgMenu cols={stage.multi ? 1 : 2} className="quiz">
           {options.map((o, i) => {
             const sel = picked.includes(o.id);
-            const cls = result ? (o.score === 1 ? 'right' : sel ? 'wrong' : o.score > 0 ? 'partial' : 'dim') : sel ? 'sel' : '';
+            // resoconto: verde = scelta giusta, rosso = scelta sbagliata, giallo = giusta ma non scelta
+            const cls = result ? (sel ? (o.score === 1 ? 'right' : 'wrong') : o.score === 1 ? 'missed' : 'dim') : sel ? 'sel' : '';
             return (
               <button key={o.id} className={cls} onClick={() => toggle(o.id)} disabled={!!result}>
                 <span className="rpg-letter">{stage.multi ? (sel ? '☑' : '☐') : LETTERS[i]}</span>
@@ -179,6 +189,118 @@ export function QuizView({ stage }: { stage: QuizStage }) {
   );
 }
 
+/** Bottone (i) con una scheda di approfondimento. */
+function InfoButton({ info }: { info: InfoCard }) {
+  const [open, setOpen] = useState(false);
+  const items = (from: number) => info.body.slice(from);
+  return (
+    <>
+      <button className="s-info-btn" onClick={() => setOpen(true)} aria-label={`Approfondimento: ${info.title}`} title={info.title}>
+        <i>i</i> {info.title}
+      </button>
+      {open && (
+        <div className="s-modal-backdrop" onClick={() => setOpen(false)}>
+          <div className="s-modal s-info" role="dialog" aria-label={info.title} onClick={(e) => e.stopPropagation()}>
+            <h3>{info.title}</h3>
+            {renderInfo(items(0))}
+            {info.kScale && (
+              <table className="s-info-table">
+                <thead>
+                  <tr><th>K⁺ nel sangue (mEq/L)</th><th>KCl per litro di fluido</th><th>Velocità max</th></tr>
+                </thead>
+                <tbody>
+                  {K_SCALE.map((r) => (
+                    <tr key={r.range}><td>{r.range}</td><td>{r.meqL} mEq/L</td><td>{r.maxMlKgH} ml/kg/h</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {info.sources && (
+              <p className="s-info-src">
+                <b>Fonti:</b> {info.sources.join(' · ')}
+              </p>
+            )}
+            <button className="s-btn primary" onClick={() => setOpen(false)}>Chiudi</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Tasto (f): bibliografia completa del caso (fonti di parametri, farmaci, terapie e protocolli). */
+export function BibButton() {
+  const c = useSim((s) => s.caseDef)!;
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button className="s-info-btn bib" onClick={() => setOpen(true)} aria-label="Bibliografia" title="Bibliografia">
+        <i>f</i> Bibliografia
+      </button>
+      {open && (
+        <div className="s-modal-backdrop" onClick={() => setOpen(false)}>
+          <div className="s-modal s-info" role="dialog" aria-label="Bibliografia" onClick={(e) => e.stopPropagation()}>
+            <h3>Bibliografia</h3>
+            <p>Le fonti scientifiche da cui vengono i parametri clinici, i farmaci, le terapie e i protocolli del caso di {c.patient.name}.</p>
+            {bibliographyFor(c.id).map((sec) => (
+              <section key={sec.title} className="s-bib">
+                <h4>{sec.title}</h4>
+                <ol>
+                  {sec.refs.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+            <button className="s-btn primary" onClick={() => setOpen(false)}>Chiudi</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/** Paragrafi e voci di elenco ("• ") della scheda informativa. */
+function renderInfo(body: string[]) {
+  const out: JSX.Element[] = [];
+  let list: string[] = [];
+  const flush = () => {
+    if (list.length) out.push(<ul key={`l${out.length}`}>{list.map((t) => <li key={t}>{t}</li>)}</ul>);
+    list = [];
+  };
+  for (const t of body) {
+    if (t.startsWith('• ')) list.push(t.slice(2));
+    else {
+      flush();
+      out.push(<p key={`p${out.length}`}>{t}</p>);
+    }
+  }
+  flush();
+  return out;
+}
+
+/** Mescola le domande evitando più di due domande dello stesso tipo (giusta/consigliata/sbagliata) di fila. */
+function mixQuestions(list: InterviewQuestion[], seed: string): InterviewQuestion[] {
+  const pool = stableShuffle(list, seed);
+  const out: InterviewQuestion[] = [];
+  // dopo aver tolto `pick`, il tipo più numeroso deve poter ancora essere distribuito senza tre di fila
+  const feasible = (pick: InterviewQuestion) => {
+    const rest = pool.filter((q) => q !== pick);
+    const counts = ['key', 'useful', 'irrelevant'].map((w) => rest.filter((q) => q.weight === w).length);
+    const max = Math.max(...counts);
+    return max <= 2 * (rest.length - max + 1);
+  };
+  while (pool.length) {
+    const n = out.length;
+    const run = n >= 2 && out[n - 1].weight === out[n - 2].weight ? out[n - 1].weight : null;
+    // ordine casuale; si salta solo ciò che creerebbe tre di fila o renderebbe impossibile mescolare il resto
+    const pick = pool.find((q) => q.weight !== run && feasible(q)) ?? pool.find((q) => q.weight !== run) ?? pool[0];
+    out.push(pick);
+    pool.splice(pool.indexOf(pick), 1);
+  }
+  return out;
+}
+
 /* ================================================================ anamnesi */
 export function InterviewView({ stage }: { stage: InterviewStage }) {
   const c = useSim((s) => s.caseDef)!;
@@ -190,7 +312,9 @@ export function InterviewView({ stage }: { stage: InterviewStage }) {
   // in ordine di domanda (asked è cronologico), non nell'ordine del caso
   const mine = asked.map((id) => stage.questions.find((q) => q.id === id)).filter((q): q is InterviewQuestion => !!q);
   const left = stage.budget - mine.length;
-  const remaining = stage.questions.filter((q) => !asked.includes(q.id));
+  // ordine mescolato a ogni partita: giuste, consigliate e sbagliate non sono mai raggruppate
+  const [order] = useState(() => mixQuestions(stage.questions, `${useSim.getState().seed}-${stage.id}-domande`));
+  const remaining = order.filter((q) => !asked.includes(q.id));
   const lastQ = mine[mine.length - 1];
   const owner = c.cast.owner;
 
@@ -254,13 +378,18 @@ export function InterviewView({ stage }: { stage: InterviewStage }) {
             <h4>Cosa contava</h4>
             <ul>
               {stage.questions
-                .filter((q) => q.weight !== 'irrelevant')
-                .map((q) => (
-                  <li key={q.id} className={asked.includes(q.id) ? 'good' : q.weight === 'key' ? 'bad' : 'muted'}>
-                    {asked.includes(q.id) ? '✓' : '✗'} {q.topic} {q.weight === 'key' ? '' : <small>(utile)</small>}
-                  </li>
-                ))}
+                .filter((q) => q.weight !== 'irrelevant' || asked.includes(q.id))
+                .map((q) => {
+                  const done = asked.includes(q.id);
+                  const tone = q.weight === 'irrelevant' ? 'bad' : done ? 'good' : 'missed';
+                  return (
+                    <li key={q.id} className={tone}>
+                      {tone === 'good' ? '✓' : tone === 'bad' ? '✗' : '•'} {q.weight === 'irrelevant' ? q.q : q.topic} {q.weight === 'useful' && <small>(utile)</small>}
+                    </li>
+                  );
+                })}
             </ul>
+            <ReviewLegend />
             {mine.some((q) => q.weight === 'irrelevant') && <p className="s-muted">Hai speso tempo in domande non pertinenti.</p>}
           </div>
           <Continue onClick={next} />
@@ -466,6 +595,11 @@ export function OrdersView({ stage }: { stage: OrdersStage }) {
     // esami del sangue: prima il prelievo dalla vena cefalica, sul modello 3D del paziente
     const blood = cart.filter((e) => BLOOD_EXAMS.includes(e));
     if (!blood.length) return proceed();
+    // il prelievo si gioca solo la prima volta: per le richieste successive si usa il sangue già prelevato
+    if (useSim.getState().flags.prelievo) {
+      useSim.getState().addLog('azione', `Esami sul campione già prelevato: ${blood.map((e) => EXAMS[e].short).join(', ')}`);
+      return proceed();
+    }
     useGame.getState().openVisit({
       mode: 'prelievo',
       patient: c.patient,
@@ -480,6 +614,7 @@ export function OrdersView({ stage }: { stage: OrdersStage }) {
   const prelievoDone = (errors: TechniqueError[], blood: ExamId[]) => {
     const st = useSim.getState();
     st.advance(8);
+    st.setFlag('prelievo');
     st.addLog('azione', `Prelievo dalla vena cefalica per: ${blood.map((e) => EXAMS[e].short).join(', ')}${errors.length ? ` (errori: ${errors.map(prelievoErrorLabel).join('; ')})` : ''}`);
     if (errors.length) st.addScore('clinica', -Math.min(6, errors.length * 2), 0, `Prelievo: ${errors.length} errori di tecnica`);
     proceed();
@@ -507,17 +642,17 @@ export function OrdersView({ stage }: { stage: OrdersStage }) {
       if (r.rel === 'essential') {
         max += 10;
         if (covered) raw += 10;
-        lines.push({ exam: e, text: why, tone: covered ? 'good' : 'bad' });
+        lines.push({ exam: e, text: why, tone: covered ? 'good' : 'missed' });
       } else if (r.rel === 'useful') {
         max += 4;
         if (covered) raw += 4;
-        lines.push({ exam: e, text: why, tone: covered ? 'good' : 'muted' });
+        lines.push({ exam: e, text: why, tone: covered ? 'good' : 'missed' });
       } else if (r.rel === 'inappropriate' && chosen) {
         raw -= 8;
         lines.push({ exam: e, text: r.why, tone: 'bad' });
       } else if (r.rel === 'neutral' && chosen) {
         raw -= 1;
-        lines.push({ exam: e, text: r.why, tone: 'muted' });
+        lines.push({ exam: e, text: r.why, tone: 'bad' });
       }
     }
     const pts = Math.round(stage.points * Math.max(0, raw / max));
@@ -602,6 +737,7 @@ export function OrdersView({ stage }: { stage: OrdersStage }) {
                 </li>
               ))}
             </ul>
+            <ReviewLegend />
           </div>
           {pending.length > 0 && (
             <div className="s-pending">
@@ -739,5 +875,14 @@ export function AbgView({ stage }: { stage: AbgStage }) {
         </>
       )}
     </div>
+  );
+}
+
+/** Legenda dei colori dei resoconti. */
+function ReviewLegend() {
+  return (
+    <p className="s-legend">
+      <span className="good">giusta</span> <span className="bad">sbagliata</span> <span className="missed">consigliata, non scelta</span>
+    </p>
   );
 }

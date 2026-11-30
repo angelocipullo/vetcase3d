@@ -126,8 +126,17 @@ function catGrid(s: Extract<SpriteSpec, { kind: 'cat' }>, talking: boolean): Gri
     }
   g[5][4] = g[6][4] = g[6][5] = 'p';
   g[5][13] = g[6][13] = g[6][12] = 'p';
-  // tigratura
-  for (const [x, y] of [[8, 6], [9, 6], [7, 7], [10, 7], [8, 8], [9, 8], [3, 10], [14, 10], [3, 12], [14, 12]]) g[y][x] = 'd';
+  if (s.patch) {
+    // tricolore: macchia rossa sull'orecchio e sulla fronte a sinistra, macchia nera a destra
+    for (let y = 2; y <= 8; y++) for (let x = 2; x <= 8; x++) if (g[y][x] === 'f' && x + y <= 12) g[y][x] = 'q';
+    for (let y = 2; y <= 9; y++) for (let x = 10; x <= 16; x++) if (g[y][x] === 'f' && x - y >= 6) g[y][x] = 'd';
+    for (const [x, y] of [[2, 11], [3, 11], [2, 12], [3, 12], [3, 13]]) if (g[y][x] === 'f') g[y][x] = 'q';
+    g[5][4] = g[6][4] = g[6][5] = 'p';
+    g[5][13] = g[6][13] = g[6][12] = 'p';
+  } else {
+    // tigratura
+    for (const [x, y] of [[8, 6], [9, 6], [7, 7], [10, 7], [8, 8], [9, 8], [3, 10], [14, 10], [3, 12], [14, 12]]) g[y][x] = 'd';
+  }
   // muso chiaro
   rect(g, 6, 11, 11, 14, 'l');
   // occhi
@@ -191,7 +200,7 @@ function paletteFor(s: SpriteSpec): Record<string, string> {
   const base = { k: '#1d1b2c', e: '#1d1b2c', o: '#7a1d24', w: '#e9ecef' };
   if (s.kind === 'human')
     return { ...base, s: s.skin, h: s.hair, c: s.clothes, C: '#343a40', W: '#f8f9fa', g: '#364fc7', G: '#141218', b: '#f3a7a0', m: '#9c3b3b', e: s.eyes ?? base.e };
-  return { ...base, f: s.fur, d: s.dark, l: s.muzzle ?? s.fur, p: '#f783ac', y: s.eyes, n: '#2b2523' };
+  return { ...base, f: s.fur, d: s.dark, l: s.muzzle ?? s.fur, p: '#f783ac', y: s.eyes, n: '#2b2523', q: s.kind === 'cat' ? s.patch ?? s.dark : s.dark };
 }
 
 export function PixelSprite({ spec, talking = false, size = 120, className = '' }: { spec: SpriteSpec; talking?: boolean; size?: number; className?: string }) {

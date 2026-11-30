@@ -5,7 +5,7 @@ import { SimCase, SimCtx } from '../types';
 import { num } from '../format';
 
 /**
- * RAFFAELE — gatto comune europeo, MC, 7 anni, 5 kg.
+ * GIUSY — gatta comune europea, femmina sterilizzata, 7 anni, 5 kg.
  * Caso reale anonimizzato (ospedale veterinario universitario, giugno–luglio 2026): iperaldosteronismo
  * primario (sindrome di Conn) da neoplasia surrenalica sinistra. Nome di fantasia; i documenti
  * originali non sono versionati.
@@ -28,17 +28,17 @@ const unstable = (ctx: SimCtx) =>
     ? 'anestesia generale controindicata: paziente con elettroliti non ancora stabilizzati (rischio aritmie e ipoventilazione). Prima stabilizzare.'
     : null;
 
-export const RAFFAELE: SimCase = {
+export const GIUSY: SimCase = {
   id: 'birillo',
   title: 'Vomito, andatura incoordinata e “non ci vede bene”',
   difficulty: 3,
   arrival: '2026-06-16T15:50:00',
-  patient: { name: 'Raffaele', species: 'gatto', breed: 'Comune europeo', sex: 'Maschio castrato', age: '7 anni', kg: KG, coat: 'tigrato, pelo corto' },
+  patient: { name: 'Giusy', species: 'gatto', breed: 'Comune europea', sex: 'Femmina sterilizzata', age: '7 anni', kg: KG, coat: 'tricolore, pelo corto' },
   complaint:
-    'tre episodi di vomito da ieri pomeriggio, poi ha iniziato a deambulare male; la proprietaria sospetta che non veda bene. Nei video il gatto presenta ventroflessione del collo e incoordinazione motoria.',
+    'tre episodi di vomito da ieri pomeriggio, poi ha iniziato a deambulare male; la proprietaria sospetta che non veda bene. Nei video la gatta presenta ventroflessione del collo e incoordinazione motoria.',
   cast: {
     owner: { name: 'Proprietaria', sprite: { kind: 'human', skin: '#f1c7a3', hair: '#5b3a24', hairStyle: 'long', clothes: '#d6336c' } },
-    patient: { kind: 'cat', fur: '#a07850', dark: '#4a3424', eyes: '#94d82d', muzzle: '#e8d5bd' },
+    patient: { kind: 'cat', fur: '#f4ede2', dark: '#3a3330', patch: '#c8742c', eyes: '#94d82d', muzzle: '#ffffff' },
   },
   disease: { kg: KG, aldo: 1 },
   initialPhys: {
@@ -53,7 +53,7 @@ export const RAFFAELE: SimCase = {
     trcSec: 2, // documento
     loc: 'ottundimento', // documento
     locDescription:
-      'Raffaele è sdraiato sul tavolo con la testa flessa verso lo sterno. Apre gli occhi quando lo chiami e segue la tua voce, ma con lentezza; risponde agli stimoli tattili in modo rallentato e non cerca di scappare.',
+      'Giusy è sdraiata sul tavolo con la testa flessa verso lo sterno. Apre gli occhi quando la chiami e segue la tua voce, ma con lentezza; risponde agli stimoli tattili in modo rallentato e non cerca di scappare.',
     sbp: 210, // generato: "ipertensione persistente" nel documento, valore assente
   },
 
@@ -64,16 +64,16 @@ export const RAFFAELE: SimCase = {
       phase: 'Triage',
       title: 'Arrivo in Pronto Soccorso',
       body:
-        'Martedì 16 giugno, ore 15:50. La proprietaria entra di corsa con un trasportino. Dentro c’è Raffaele, gatto comune europeo tigrato, maschio castrato di 7 anni, circa 5 kg.\n\n«Da ieri ha vomitato tre volte, poi ha cominciato a camminare male… e credo che non ci veda bene. Guardi questi video.»\n\nNei video Raffaele tiene il collo piegato con il mento verso il petto (ventroflessione) e barcolla.',
-      bullets: ['Sei il medico di turno in PS.', 'Ogni scelta consuma tempo simulato: il paziente evolve.'],
-      cta: 'Prendi in carico Raffaele',
+        'Martedì 16 giugno, ore 15:50. La proprietaria entra di corsa con un trasportino. Dentro c’è Giusy, gatta comune europea tricolore, femmina sterilizzata di 7 anni, circa 5 kg.\n\n«Da ieri ha vomitato tre volte, poi ha cominciato a camminare male… e credo che non ci veda bene. Guardi questi video.»\n\nNei video Giusy tiene il collo piegato con il mento verso il petto (ventroflessione) e barcolla.',
+      bullets: ['Sei il medico di turno in PS.', 'Ogni scelta conta: il paziente cambia in base a quello che decidi.'],
+      cta: 'Prendi in carico Giusy',
     },
     {
       kind: 'quiz',
       id: 'primo',
       phase: 'Triage',
       title: 'Prima mossa',
-      question: 'Raffaele è appena arrivato. Cosa fai per prima cosa?',
+      question: 'Giusy è appena arrivata. Cosa fai per prima cosa?',
       points: 10,
       options: [
         { id: 'a', text: 'Esegui anamnesi ed EOG', bold: true, score: 1, feedback: 'Vie aeree pervie, respira, mucose rosee: nessuna manovra salvavita immediata. Un’anamnesi mirata orienta tutto il resto.' },
@@ -81,32 +81,40 @@ export const RAFFAELE: SimCase = {
         { id: 'c', text: 'TC total body urgente per escludere una lesione encefalica', score: 0, feedback: 'Esame che richiede anestesia in un paziente non ancora inquadrato né stabilizzato. Prima anamnesi, esame clinico e laboratorio di base.' },
         { id: 'd', text: 'Antiemetico e dimissione con controllo domani', score: 0, feedback: 'Ventroflessione del collo e deficit visivo non sono un semplice disturbo gastroenterico: il paziente va inquadrato oggi.', effects: [{ kind: 'time', min: 10 }] },
       ],
-      explanation: 'Nel paziente stabile dal punto di vista A-B-C, la raccolta anamnestica guidata è il primo passo: allergie, terapie in corso, grandi funzioni organiche, ambiente e alimentazione.',
+      explanation: 'Giusy è stabile: il primo passo è raccogliere l’anamnesi e fare l’esame obiettivo generale.',
     },
     {
       kind: 'interview',
       id: 'anamnesi',
       phase: 'Anamnesi',
       title: 'Anamnesi con la proprietaria',
-      intro: 'Hai tempo per circa 9 domande prima che il paziente debba essere visitato. Scegli quelle che contano.',
+      intro: 'Puoi fare 9 domande prima di visitare il paziente. Scegli quelle che contano.',
       budget: 9,
       points: 20,
       questions: [
-        { id: 'esordio', topic: 'Recente', weight: 'useful', source: 'documento', q: 'Mi racconta come è iniziato?', a: 'Ieri pomeriggio ha vomitato, poi altre due volte. Stamattina camminava male, barcollava e teneva la testa bassa, col mento sul petto.' },
-        { id: 'allergie', topic: 'Allergie', weight: 'key', source: 'documento', q: 'Ha allergie note a farmaci o alimenti?', a: 'Che io sappia no, non ha mai avuto reazioni.' },
+        // 9 giuste
+        { id: 'esordio', topic: 'Esordio e decorso', weight: 'key', source: 'documento', q: 'Mi racconta come è iniziato e come è cambiato da ieri?', a: 'Ieri pomeriggio ha vomitato, poi altre due volte. Stamattina camminava male, barcollava e teneva la testa bassa, col mento sul petto.' },
+        { id: 'vomito', topic: 'Vomito', weight: 'key', source: 'generato', q: 'Com’era il vomito? Quante volte, cibo, liquido o sangue?', a: 'Tre volte da ieri: cibo e un po’ di liquido giallo. Niente sangue.' },
         { id: 'terapie', topic: 'Terapie', weight: 'key', source: 'documento', q: 'Sta prendendo farmaci, integratori o terapie?', a: 'No, nessuna terapia.' },
-        { id: 'pupd', topic: 'PU/PD', weight: 'key', source: 'documento', q: 'Beve o urina più del solito?', a: 'No, mi sembra normale. La lettiera è come sempre.' },
+        { id: 'allergie', topic: 'Allergie', weight: 'key', source: 'documento', q: 'Ha allergie note a farmaci o alimenti?', a: 'Che io sappia no, non ha mai avuto reazioni.' },
+        { id: 'dieta', topic: 'Alimentazione e ultimo pasto', weight: 'key', source: 'misto', q: 'Cosa mangia di solito e quando ha mangiato l’ultima volta?', a: 'Crocchette commerciali per gatti sterilizzati e ogni tanto una bustina, niente casalingo. Un’ora fa ha mangiato qualche crocchetta.' },
+        { id: 'pupd', topic: 'Sete e urine', weight: 'key', source: 'documento', q: 'Beve o urina più del solito?', a: 'No, mi sembra normale. La lettiera è come sempre.' },
         { id: 'diarrea', topic: 'Feci', weight: 'key', source: 'documento', q: 'Ha diarrea? Come sono le feci?', a: 'No, niente diarrea, feci normali.' },
-        { id: 'pasto', topic: 'Ultimo pasto', weight: 'key', source: 'documento', q: 'Quando ha mangiato l’ultima volta?', a: 'Un’ora fa ha mangiato qualche crocchetta.' },
-        { id: 'ambiente', topic: 'Ambiente', weight: 'key', source: 'generato', q: 'Vive in casa o esce? Che abitudini ha?', a: 'Vive in appartamento, al massimo va sul balcone. Non esce mai, non ci sono altri animali.' },
-        { id: 'dieta', topic: 'Alimentazione', weight: 'key', source: 'generato', q: 'Cosa mangia di solito?', a: 'Crocchette commerciali per gatti sterilizzati e ogni tanto una bustina. Niente casalingo, niente pesce crudo.' },
-        { id: 'remota', topic: 'Anamnesi remota', weight: 'key', source: 'documento', q: 'Ha avuto malattie in passato? È vaccinato?', a: 'È sempre stato bene, niente di rilevante. Vaccinato da piccolo, poi non più perché non esce.' },
-        { id: 'tossici', topic: 'Tossici', weight: 'useful', source: 'generato', q: 'Può aver ingerito piante, farmaci, detersivi o antiparassitari per cani?', a: 'No, in casa non ci sono gigli. L’ultimo antiparassitario era uno spot-on per gatti, due mesi fa.' },
-        { id: 'vista', topic: 'Vista', weight: 'useful', source: 'misto', q: 'Perché pensa che non ci veda?', a: 'Da un paio di giorni sbatte contro i mobili e la sera ha le pupille enormi.' },
-        { id: 'vomito', topic: 'Vomito', weight: 'useful', source: 'generato', q: 'Com’era il vomito? Cibo, liquido, sangue, peli?', a: 'Cibo e un po’ di liquido giallo. Niente sangue.' },
-        { id: 'traumi', topic: 'Traumi', weight: 'useful', source: 'generato', q: 'Può essere caduto o aver subito traumi?', a: 'Non credo, è sempre in casa e non l’ho visto cadere.' },
-        { id: 'gioco', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Qual è il suo gioco preferito?', a: 'La pallina con il sonaglio… perché?' },
+        { id: 'tossici', topic: 'Tossici', weight: 'key', source: 'generato', q: 'Può aver ingerito piante (gigli), farmaci, detersivi o antiparassitari per cani?', a: 'No, in casa non ci sono gigli e i detersivi sono chiusi. L’ultimo antiparassitario era uno spot-on per gatti, due mesi fa.' },
+        { id: 'vista', topic: 'Vista', weight: 'key', source: 'misto', q: 'Perché pensa che non ci veda? Da quando?', a: 'Da un paio di giorni sbatte contro i mobili e la sera ha le pupille enormi.' },
+        // 4 consigliate
+        { id: 'debolezza', topic: 'Debolezza', weight: 'useful', source: 'generato', q: 'Nelle ultime settimane fa fatica a saltare sul divano o sul letto?', a: 'Sì, adesso che ci penso salta meno, pensavo fosse l’età.' },
+        { id: 'remota', topic: 'Anamnesi remota', weight: 'useful', source: 'documento', q: 'Ha avuto malattie in passato? È vaccinata?', a: 'È sempre stata bene, niente di rilevante. Vaccinata da piccola, poi non più perché non esce.' },
+        { id: 'ambiente', topic: 'Ambiente', weight: 'useful', source: 'generato', q: 'Vive in casa o esce? Ci sono altri animali?', a: 'Vive in appartamento, al massimo va sul balcone. Non ci sono altri animali.' },
+        { id: 'peso', topic: 'Peso', weight: 'useful', source: 'generato', q: 'Ha perso peso ultimamente?', a: 'Forse un pochino, ma non l’ho pesata.' },
+        // 7 sbagliate
+        { id: 'lettiera', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Che marca di lettiera usa?', a: 'Quella agglomerante del supermercato.' },
         { id: 'chip', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Il microchip è registrato all’anagrafe?', a: 'Credo di sì, lo ha fatto il veterinario anni fa.' },
+        { id: 'gioco', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Qual è il suo gioco preferito?', a: 'La pallina con il sonaglio… perché?' },
+        { id: 'origine', topic: '—', weight: 'irrelevant', source: 'generato', q: 'L’avete presa in allevamento o in gattile?', a: 'In gattile, aveva pochi mesi.' },
+        { id: 'denti', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Le lavate i denti?', a: 'No, non si lascerebbe mai!' },
+        { id: 'auto', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Viaggia spesso in auto con voi?', a: 'No, solo per venire dal veterinario.' },
+        { id: 'letto', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Dorme nel vostro letto?', a: 'Sì, ai piedi del letto, tutte le notti.' },
       ],
     },
     {
@@ -115,8 +123,8 @@ export const RAFFAELE: SimCase = {
       phase: 'Scheda PS',
       title: 'Parametri base di Pronto Soccorso',
       intro: 'Compila la scheda di PS: ogni parametro si rileva con una piccola prova pratica. Quelli obbligatori servono per chiudere la scheda.',
-      required: ['temp', 'polso', 'resp', 'mucose', 'trc', 'loc'],
-      optional: ['pa'],
+      required: ['temp', 'polso', 'resp', 'mucose', 'trc', 'loc', 'pa'],
+      optional: [],
       points: 20,
     },
     {
@@ -124,7 +132,7 @@ export const RAFFAELE: SimCase = {
       id: 'ventroflessione',
       phase: 'Ragionamento',
       title: 'Primo sospetto',
-      context: 'Vomito, debolezza, ventroflessione del collo, ottundimento. Gatto di casa, dieta commerciale, nessun tossico.',
+      context: 'Vomito, debolezza, ventroflessione del collo, ottundimento. Gatta di casa, dieta commerciale, nessun tossico.',
       question: 'Nel gatto la ventroflessione del collo è un segno tipico di…',
       points: 10,
       options: [
@@ -134,22 +142,6 @@ export const RAFFAELE: SimCase = {
         { id: 'd', text: 'Ernia discale cervicale', score: 0, feedback: 'Rara nel gatto e non spiega vomito e deficit visivo.' },
       ],
       explanation: 'Diagnosi differenziali della ventroflessione nel gatto: ipokaliemia (la più frequente), carenza di tiamina, miastenia gravis, intossicazioni (organofosfati), polimiosite, ipercalcemia. Il laboratorio di base te lo confermerà.',
-    },
-    {
-      kind: 'quiz',
-      id: 'vista',
-      phase: 'Ragionamento',
-      title: '“Non ci vede bene”',
-      context: 'Pupille dilatate, urta i mobili, ottundimento. Gatto adulto.',
-      question: 'Quale condizione sistemica devi sospettare e misurare subito?',
-      points: 10,
-      options: [
-        { id: 'a', text: 'Ipertensione arteriosa sistemica (retinopatia/encefalopatia ipertensiva)', score: 1, feedback: 'Corretto: nel gatto l’ipertensione causa distacco ed emorragie retiniche con cecità acuta e midriasi. Misura la pressione e guarda il fondo dell’occhio.' },
-        { id: 'b', text: 'Toxoplasmosi', score: 0.2, feedback: 'Può dare uveite/corioretinite, ma un gatto di casa senza altri segni è poco probabile.' },
-        { id: 'c', text: 'Cataratta bilaterale', score: 0, feedback: 'Non causa midriasi né ottundimento ed evolve lentamente.' },
-        { id: 'd', text: 'Neoplasia encefalica', score: 0.3, feedback: 'Possibile, ma prima si escludono cause sistemiche frequenti e misurabili subito, come l’ipertensione.' },
-      ],
-      explanation: 'Gli organi bersaglio dell’ipertensione nel gatto sono occhio, encefalo, cuore e rene. Ipertensione + ipokaliemia è un’associazione da ricordare: fa pensare all’iperaldosteronismo.',
     },
     {
       kind: 'orders',
@@ -165,7 +157,7 @@ export const RAFFAELE: SimCase = {
         emocromo: { rel: 'essential', why: 'Base di ogni paziente in PS.' },
         biochimico: { rel: 'essential', why: 'Funzione renale ed epatica, CK, magnesio.' },
         emogas: { rel: 'essential', why: 'Conferma l’ipokaliemia e rivela l’alcalosi metabolica: è l’esame chiave.' },
-        ecofast: { rel: 'useful', why: 'Rapido, esclude versamenti in un paziente che vomita (eseguito nel caso reale: negativo).' },
+        ecofast: { rel: 'useful', why: 'Rapido, esclude versamenti in un paziente che vomita.' },
         pa: { rel: ctx.findings.pa ? 'neutral' : 'essential', why: 'Il deficit visivo impone di misurare la pressione.' },
         fondo: { rel: 'useful', why: 'Documenta la retinopatia ipertensiva.' },
         ecg: { rel: 'useful', why: 'Con K⁺ così basso conviene escludere aritmie.' },
@@ -206,7 +198,7 @@ export const RAFFAELE: SimCase = {
         { id: 'd', text: 'Furosemide per abbassare la pressione', score: 0, feedback: 'I diuretici dell’ansa aumentano la perdita renale di potassio: controindicati.' },
       ],
       after: [{ kind: 'drug', drug: 'maropitant' }],
-      explanation: 'Il maropitant (1 mg/kg) è stato usato nel caso reale. L’integrazione di KCl si dosa con la scala di Greco in base al K⁺ misurato.',
+      explanation: 'Maropitant 1 mg/kg per fermare il vomito. L’integrazione di KCl si dosa con la scala di Greco in base al K⁺ misurato.',
     },
     {
       kind: 'quiz',
@@ -216,6 +208,32 @@ export const RAFFAELE: SimCase = {
       context: (ctx) => `Ultimo K⁺ misurato: ${kText(ctx)}.`,
       question: 'Quanti mEq di KCl aggiungi per ogni litro di fluido?',
       ordered: true,
+      info: {
+        title: 'La scala di Greco',
+        body: [
+          'È una tabella che dice quanto potassio (KCl) aggiungere ai fluidi endovenosi di un cane o di un gatto con il potassio basso (ipokaliemia).',
+          'A cosa serve: correggere l’ipokaliemia in modo graduale e sicuro. Più il potassio del sangue è basso, più KCl si mette nella sacca; ma più la sacca è concentrata, più bassa deve essere la velocità di infusione.',
+          'Come si usa:',
+          '• Misura il K⁺ nel sangue (emogas o biochimico).',
+          '• Trova la riga della tabella con quel valore: ti dà i mEq di KCl per litro di fluido e la velocità massima.',
+          '• Aggiungi il KCl alla sacca e mescola bene: il KCl concentrato si deposita sul fondo.',
+          '• Imposta la pompa senza superare la velocità massima della riga.',
+          '• Ricontrolla il K⁺ dopo alcune ore (in genere ogni 4–6 ore all’inizio) e cambia riga se il valore cambia.',
+          'La regola d’oro: il potassio endovena non deve superare 0,5 mEq/kg/h. Le velocità massime della tabella servono proprio a rispettare questo limite. Oltre, il rischio è l’iperkaliemia, che può causare aritmie gravi e arresto cardiaco.',
+          'Altre cose utili:',
+          '• Il KCl non si dà mai in bolo endovena.',
+          '• Se il paziente riceve anche boli di fluidi o fluidi da altre linee, conta il potassio totale.',
+          '• I fluidi con glucosio, l’insulina e l’alcalosi spingono il potassio dentro le cellule e possono abbassarlo ancora.',
+          '• Se il potassio non sale nonostante l’integrazione, controlla il magnesio e cerca perdite (rene, vomito, diarrea).',
+          '• Alcune fonti indicano 30 mEq/L invece di 28 per la fascia 3,1–3,5: la differenza è minima.',
+        ],
+        kScale: true,
+        sources: [
+          'DiBartola SP. Fluid, Electrolyte, and Acid-Base Disorders in Small Animal Practice, capitolo sui disturbi del potassio.',
+          'Cook A. Evaluation and Management of the Hypokalemic Patient. Today’s Veterinary Practice.',
+          'VIN (Veterinary Information Network): How to Treat Hypokalemia; Life-Threatening Hyper- and Hypokalemia.',
+        ],
+      },
       points: 10,
       options: (ctx) => {
         const target = kScale(kMeasured(ctx) ?? 1.9).meqL;
@@ -237,7 +255,7 @@ export const RAFFAELE: SimCase = {
       id: 'pompa',
       phase: 'Stabilizzazione',
       title: 'Prepara la sacca e imposta la pompa',
-      intro: (ctx) => `Raffaele pesa ${KG} kg. K⁺ misurato: ${kText(ctx)}. Hai sacche da 500 ml e fiale di KCl 2 mEq/ml.`,
+      intro: (ctx) => `Giusy pesa ${KG} kg. K⁺ misurato: ${kText(ctx)}. Hai sacche da 500 ml e fiale di KCl 2 mEq/ml.`,
       bagMl: 500,
       kclMeqPerMl: 2,
       points: 15,
@@ -248,7 +266,7 @@ export const RAFFAELE: SimCase = {
       phase: 'Terapia intensiva',
       title: 'Terapia intensiva: la prima notte',
       intro:
-        'Raffaele è stabile e viene trasferito in terapia intensiva. Monitora il potassio durante la notte: puoi ripetere l’emogas, regolare la pompa e aggiungere farmaci. Il paziente evolve con il tempo.',
+        'Giusy è stabile e viene trasferita in terapia intensiva. Monitora il potassio durante la notte: puoi ripetere l’emogas, regolare la pompa e aggiungere farmaci. Il paziente evolve con il tempo.',
       goal: 'Arriva al mattino seguente (almeno 16 ore) ricontrollando il K⁺ e mantenendo l’infusione sicura.',
       minHours: 16,
       target: { kMin: 3.5, kMax: 5.5 },
@@ -260,13 +278,13 @@ export const RAFFAELE: SimCase = {
       phase: 'Ragionamento',
       title: 'Il potassio non sale',
       context: (ctx) =>
-        `Mattina del giorno 2. Ultimo K⁺: ${kText(ctx)} nonostante l’integrazione. Raffaele ha ancora la ventroflessione del collo.`,
+        `Mattina del giorno 2. Ultimo K⁺: ${kText(ctx)} nonostante l’integrazione. Giusy ha ancora la ventroflessione del collo.`,
       question: 'Perché il potassio non si normalizza?',
       points: 15,
       options: [
         { id: 'a', text: 'Perdita renale inappropriata di K⁺: va quantificata e cercata la causa', score: 1, feedback: 'Esatto. Con il vomito fermo e un’integrazione adeguata, un K⁺ che non sale indica che il rene lo perde: serve la frazione di escrezione e lo studio delle cause (mineralcorticoidi, rene).' },
         { id: 'b', text: 'Serve solo più tempo: porto l’infusione a 1 mEq/kg/h', score: 0, feedback: 'Doppio errore: il limite è 0,5 mEq/kg/h, e aumentare senza cercare la causa non risolve la perdita.' },
-        { id: 'c', text: 'Ipomagnesiemia refrattaria', score: 0.4, feedback: 'Causa reale di ipokaliemia refrattaria, va sempre considerata. Ma il magnesio del biochimico era nella norma.' },
+        { id: 'c', text: 'Ipomagnesiemia refrattaria', score: 0.4, feedback: 'Causa possibile di ipokaliemia refrattaria, va sempre considerata. Ma il magnesio del biochimico era nella norma.' },
         { id: 'd', text: 'La pompa infusionale è guasta', score: 0, feedback: 'Si verifica in un minuto, ma non spiega il quadro.' },
       ],
       explanation: 'Ipokaliemia refrattaria + ipertensione + alcalosi metabolica + sodio ai limiti alti = eccesso di mineralcorticoidi finché non si dimostra il contrario.',
@@ -283,12 +301,12 @@ export const RAFFAELE: SimCase = {
       ],
       relevance: (ctx) => ({
         urine: { rel: 'essential', why: 'Frazione di escrezione del K⁺: dimostra la perdita renale.' },
-        aldosterone: { rel: 'essential', why: 'Conferma dell’iperaldosteronismo (eseguito nel caso reale).' },
-        ecografia: { rel: 'essential', why: 'Cerca la massa surrenalica (eseguita nel caso reale).' },
+        aldosterone: { rel: 'essential', why: 'Conferma dell’iperaldosteronismo.' },
+        ecografia: { rel: 'essential', why: 'Cerca la massa surrenalica.' },
         pa: { rel: ctx.findings.pa || ctx.hasResult('pa') ? 'useful' : 'essential', why: 'L’ipertensione persistente è un criterio chiave.' },
-        biochimico: { rel: 'useful', why: 'Azotemia e creatinina: escludere la malattia renale come causa (eseguiti nel caso reale).' },
-        t4: { rel: 'useful', why: 'L’ipertiroidismo è una causa frequente di ipertensione nel gatto (eseguito: nella norma).' },
-        fivfelv: { rel: 'useful', why: 'Screening nel gatto ricoverato (eseguito: negativo).' },
+        biochimico: { rel: 'useful', why: 'Azotemia e creatinina: escludere la malattia renale come causa.' },
+        t4: { rel: 'useful', why: 'L’ipertiroidismo è una causa frequente di ipertensione nel gatto.' },
+        fivfelv: { rel: 'useful', why: 'Screening di routine nella gatta ricoverata.' },
         fondo: { rel: 'useful', why: 'Danno d’organo da ipertensione.' },
         ecocardio: { rel: 'useful', why: 'Danno cardiaco da ipertensione, utile prima dell’anestesia.' },
         emocromo: { rel: 'neutral', why: 'Già eseguito in PS.' },
@@ -322,7 +340,7 @@ export const RAFFAELE: SimCase = {
         { id: 'd', text: 'Iperadrenocorticismo ipofisi-dipendente (Cushing)', score: 0.2, feedback: 'Nel gatto si associa spesso a diabete e fragilità cutanea; qui il quadro è mineralcorticoide, non glucocorticoide.' },
       ],
       explanation:
-        'Nella cartella reale compare la dicitura “iperadrenocorticismo primario (sindrome di Conn)”: il termine corretto per la sindrome di Conn è iperaldosteronismo primario. Conferma con l’aldosterone sierico (idealmente il rapporto aldosterone/renina) e la diagnostica per immagini.',
+        'Attenzione al nome: la sindrome di Conn è un iperaldosteronismo primario, non un iperadrenocorticismo. Conferma con l’aldosterone sierico (idealmente il rapporto aldosterone/renina) e la diagnostica per immagini.',
     },
     {
       kind: 'quiz',
@@ -333,17 +351,17 @@ export const RAFFAELE: SimCase = {
       multi: true,
       points: 20,
       options: [
-        { id: 'spiro', text: 'Spironolattone 2 mg/kg BID', score: 1, feedback: 'Antagonista dell’aldosterone: riduce la perdita renale di K⁺ (caso reale).', effects: [{ kind: 'drug', drug: 'spironolattone' }] },
-        { id: 'amlo', text: 'Amlodipina 0,125–0,25 mg/kg SID', score: 1, feedback: 'Antipertensivo di prima scelta nel gatto (caso reale).', effects: [{ kind: 'drug', drug: 'amlodipina' }] },
-        { id: 'koral', text: 'Integrazione orale di potassio', score: 1, feedback: 'Permette di ridurre l’integrazione endovenosa (caso reale: potassio gluconato).', effects: [{ kind: 'drug', drug: 'kclOrale' }] },
-        { id: 'chir', text: 'Proporre la surrenalectomia come prima opzione', score: 1, feedback: 'È il trattamento risolutivo nei tumori unilaterali (proposta nel caso reale).', effects: [{ kind: 'flag', flag: 'surgeryProposed' }] },
+        { id: 'spiro', text: 'Spironolattone 2 mg/kg BID', score: 1, feedback: 'Antagonista dell’aldosterone: riduce la perdita renale di K⁺.', effects: [{ kind: 'drug', drug: 'spironolattone' }] },
+        { id: 'amlo', text: 'Amlodipina 0,125–0,25 mg/kg SID', score: 1, feedback: 'Antipertensivo di prima scelta nel gatto.', effects: [{ kind: 'drug', drug: 'amlodipina' }] },
+        { id: 'koral', text: 'Integrazione orale di potassio', score: 1, feedback: 'Permette di ridurre l’integrazione endovenosa (es. potassio gluconato).', effects: [{ kind: 'drug', drug: 'kclOrale' }] },
+        { id: 'chir', text: 'Proporre la surrenalectomia come prima opzione', score: 1, feedback: 'È il trattamento risolutivo nei tumori unilaterali.', effects: [{ kind: 'flag', flag: 'surgeryProposed' }] },
         { id: 'trilo', text: 'Trilostano', score: 0, feedback: 'Si usa nell’ipercortisolismo, non nell’iperaldosteronismo.' },
         { id: 'meti', text: 'Metimazolo', score: 0, feedback: 'Per l’ipertiroidismo: il T4 è normale.' },
         { id: 'furo', text: 'Furosemide', score: 0, feedback: 'Aumenta la perdita di potassio.', effects: [{ kind: 'drug', drug: 'furosemide' }] },
         { id: 'pred', text: 'Prednisolone', score: 0, feedback: 'Non indicato e peggiora ipertensione e ritenzione di sodio.' },
       ],
       explanation:
-        'Attenzione: lo spironolattone trattiene il potassio. Quando il farmaco agisce (nel simulatore ~12 h, nella realtà qualche giorno) l’integrazione di KCl va ridotta in base agli emogas di controllo, altrimenti rischi l’iperkaliemia.',
+        'Attenzione: lo spironolattone trattiene il potassio. Quando il farmaco agisce (qui dopo circa 12 ore; nella pratica clinica possono servire alcuni giorni) l’integrazione di KCl va ridotta in base agli emogas di controllo, altrimenti rischi l’iperkaliemia.',
     },
     {
       kind: 'monitor',
@@ -366,12 +384,12 @@ export const RAFFAELE: SimCase = {
       question: 'Quale esame chiedi per pianificare l’intervento?',
       points: 10,
       options: [
-        { id: 'a', text: 'TC total body con mezzo di contrasto', score: 1, feedback: 'Corretto (eseguita nel caso reale): valuta dimensioni, invasione della vena cava caudale, metastasi, surrene controlaterale e ipofisi.' },
+        { id: 'a', text: 'TC total body con mezzo di contrasto', score: 1, feedback: 'Corretto: valuta dimensioni, invasione della vena cava caudale, metastasi, surrene controlaterale e ipofisi.' },
         { id: 'b', text: 'Radiografia del torace in 3 proiezioni', score: 0.3, feedback: 'Utile per le metastasi polmonari, ma non mostra il rapporto della massa con i vasi.' },
         { id: 'c', text: 'Biopsia ecoguidata del surrene', score: 0, feedback: 'Rischio emorragico alto e scarsa utilità: l’istologia si fa dopo l’exeresi.' },
         { id: 'd', text: 'Ripetere l’ecografia tra un mese', score: 0, feedback: 'Ritarda la decisione senza aggiungere informazioni per il chirurgo.' },
       ],
-      explanation: 'Prima dell’anestesia nel caso reale è stato fatto anche un controllo cardiologico (ECG nella norma, lieve ipertrofia concentrica del VS da probabile danno ipertensivo).',
+      explanation: 'Prima dell’anestesia serve anche un controllo cardiologico: l’ipertensione può aver causato un’ipertrofia del ventricolo sinistro.',
     },
     {
       kind: 'ct',
@@ -432,7 +450,7 @@ export const RAFFAELE: SimCase = {
       conclusion: 'Nella norma.',
     }),
     urine: (ctx) => {
-      const fek = Math.round(4 + 30 * aldoEffective(RAFFAELE.disease, ctx.therapy, ctx.clock));
+      const fek = Math.round(4 + 30 * aldoEffective(GIUSY.disease, ctx.therapy, ctx.clock));
       return {
         title: 'Esame urine (cistocentesi) + FE K⁺',
         source: 'misto',
@@ -510,12 +528,12 @@ export const RAFFAELE: SimCase = {
   ct: { slices: 30, lesion: { side: 'sx', from: 9, to: 15, cx: 192, cy: 178, r: 20, label: 'Surrene sinistro: 1,84 × 1,58 cm, cavitazioni ipodense' } },
 
   realCase: [
-    { date: '16/06/2026', text: 'PS: T 39,2 °C, polso ritmico, FR 20, mucose normali, TRC 2 s, ottundimento. Ematologia, biochimico ed emogas; Eco-FAST negativo. Terapia: maropitant e integrazione di KCl. Stabile, trasferito in terapia intensiva.' },
-    { date: '17/06/2026', text: 'Persistono ventroflessione del collo, debolezza, ipokaliemia e ipertensione. Azotemia 55, creatinina 1,6, T4 1,55 (norma), FIV/FeLV negativi, richiesti aldosterone ed ecografia addominale. Sospetto di sindrome di Conn: amlodipina, spironolattone 2 mg/kg BID, KCl in fluidoterapia. Ultimo emogas: alcalosi rientrata, K⁺ 2,4, Na⁺ ai limiti alti.' },
-    { date: '06/07/2026', text: 'Controllo cardiologico pre-anestetico (neoformazione surrenalica): FC 200, ECG nella norma, lieve ipertrofia concentrica del VS senza SAM.' },
-    { date: '13–15/07/2026', text: 'Degenza: azotemia 80 → 59 mg/dL, creatinina 2,8 → 2,12 mg/dL. Terapia: amlodipina, spironolattone, potassio orale, maropitant.' },
-    { date: '22/07/2026', text: 'TC total body: lesione neoplastica del surrene sn (1,84 × 1,58 cm), dubbio microadenoma ipofisario, cardiomiopatia ipertrofica, fango biliare, insufficienza renale.' },
-    { date: '24/07/2026', text: 'Urine: PS 1010, proteine +, UPC 0,10.' },
+    { date: 'Giorno 1', text: 'Pronto Soccorso: T 39,2 °C, polso ritmico, FR 20, mucose normali, TRC 2 s, ottundimento. Ematologia, biochimico ed emogas; Eco-FAST negativo. Terapia: maropitant e integrazione di KCl. Stabile, trasferita in terapia intensiva.' },
+    { date: 'Giorno 2', text: 'Persistono ventroflessione del collo, debolezza, ipokaliemia e ipertensione. Azotemia 55, creatinina 1,6, T4 1,55 (norma), FIV/FeLV negativi, richiesti aldosterone ed ecografia addominale. Sospetto di sindrome di Conn: amlodipina, spironolattone 2 mg/kg BID, KCl in fluidoterapia. Ultimo emogas: alcalosi rientrata, K⁺ 2,4, Na⁺ ai limiti alti.' },
+    { date: 'Giorno 21', text: 'Controllo cardiologico pre-anestetico (neoformazione surrenalica): FC 200, ECG nella norma, lieve ipertrofia concentrica del VS senza SAM.' },
+    { date: 'Giorni 28–30', text: 'Degenza: azotemia 80 → 59 mg/dL, creatinina 2,8 → 2,12 mg/dL. Terapia: amlodipina, spironolattone, potassio orale, maropitant.' },
+    { date: 'Giorno 37', text: 'TC total body: lesione neoplastica del surrene sn (1,84 × 1,58 cm), dubbio microadenoma ipofisario, cardiomiopatia ipertrofica, fango biliare, insufficienza renale.' },
+    { date: 'Giorno 39', text: 'Urine: PS 1010, proteine +, UPC 0,10.' },
   ],
   finalDiagnosis: 'Iperaldosteronismo primario (sindrome di Conn) da neoplasia del surrene sinistro',
   diagnosisPoints: 20,
@@ -524,7 +542,7 @@ export const RAFFAELE: SimCase = {
     { id: 'iperplasia', text: 'Iperaldosteronismo primario da iperplasia surrenalica bilaterale', score: 0.5, feedback: 'La sindrome è giusta, ma la causa no: la TC mostra una lesione unilaterale a sinistra con il surrene destro nei limiti. Cambia la terapia: qui la chirurgia è risolutiva.' },
     { id: 'pdh', text: 'Iperadrenocorticismo ipofisi-dipendente (microadenoma ipofisario)', score: 0.1, feedback: 'La TC segnala un dubbio microadenoma, ma il quadro è mineralcorticoide (K⁺, alcalosi, ipertensione), non glucocorticoide: niente diabete, fragilità cutanea o addome pendulo.' },
     { id: 'feo', text: 'Feocromocitoma surrenalico', score: 0.2, feedback: 'Massa surrenalica con ipertensione, ma un feocromocitoma non spiega la perdita renale di K⁺, l’alcalosi e l’aldosterone elevato.' },
-    { id: 'irc', text: 'Malattia renale cronica con ipertensione secondaria', score: 0.2, feedback: 'Raffaele ha una componente renale (azotemia, TC), ma è una conseguenza: non spiega una FE K⁺ così alta né l’aldosterone elevato.' },
+    { id: 'irc', text: 'Malattia renale cronica con ipertensione secondaria', score: 0.2, feedback: 'Giusy ha una componente renale (azotemia, TC), ma è una conseguenza: non spiega una FE K⁺ così alta né l’aldosterone elevato.' },
     { id: 'tiro', text: 'Ipertiroidismo', score: 0, feedback: 'T4 totale nella norma.' },
   ],
   teaching: [

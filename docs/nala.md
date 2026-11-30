@@ -1,4 +1,4 @@
-# Emanuele: dati reali e dati generati
+# Nicola: dati reali e dati generati
 
 Caso reale anonimizzato: pitbull, 4 anni (maschio nel gioco), 26 kg, mantello fulvo scuro (nome di fantasia; ospedale veterinario universitario, 25/09–30/10/2026). Codice: `src/sim/cases/nala.ts`. Difficoltà media.
 I PDF originali contengono dati personali della proprietaria e non sono versionati.

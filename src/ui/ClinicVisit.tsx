@@ -14,6 +14,7 @@ import { DopplerGame, LocGame, MucousGame, PulseGame, RespGame, TrcGame } from '
 import { SoundToggle } from './SoundToggle';
 import { VITAL_TOOL } from './clinicTools';
 import { ListenPrompt, StethoscopeHint, SyringePanel, ThermometerPanel } from './ToolPanels';
+import { isFemale } from '../sim/format';
 
 /* =====================================================================
  * Visita nell'ambulatorio 3D, aperta da una fase del caso (scheda di PS
@@ -63,7 +64,7 @@ function ToolPanel() {
     case Tool.Hand:
       return (
         <div className="panel compact">
-          <p className="panel-title">✋ Accarezza {visit.patient.name} per calmarlo · trascina per girare attorno al tavolo</p>
+          <p className="panel-title">✋ Accarezza {visit.patient.name} per {isFemale(visit.patient) ? 'calmarla' : 'calmarlo'} · trascina per girare attorno al tavolo</p>
           <p className="hint">{visit.mode === 'prelievo' ? 'Scegli 💉 Prelievo nella barra degli strumenti.' : 'Scegli un parametro nella barra degli strumenti.'}</p>
         </div>
       );
