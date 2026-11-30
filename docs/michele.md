@@ -3,7 +3,7 @@
 Caso **interamente generato** a scopo didattico (nessuna documentazione reale), di difficoltà facile.
 Codice: `src/sim/cases/michele.ts`.
 
-**Paziente:** gatta europea rossa tigrata, femmina intera, 3 anni, 4,2 kg. Esce tutti i giorni, litiga con altri gatti, mai vaccinata né testata; in casa vive una gatta di 8 anni (Bianca).
+**Paziente:** gatta europea tricolore, femmina intera, 3 anni, 4,2 kg. Esce tutti i giorni, litiga con altri gatti, mai vaccinata né testata; in casa vive una gatta di 8 anni (Bianca).
 
 **Diagnosi:** infezione progressiva da FeLV con anemia grave macrocitica non rigenerativa.
 

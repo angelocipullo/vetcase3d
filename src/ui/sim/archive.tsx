@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { DRUGS, EXAMS, FLUID_LABEL, VITAL_LABEL } from '../../sim/exams';
+import { speciesLabel } from '../../sim/format';
 import { clinicalSigns, kInfusionRate } from '../../sim/physiology';
 import { fmtClock, useSim } from '../../sim/store';
 import { DrugId, InterviewQuestion, ResultDoc, SimCase, VitalId } from '../../sim/types';
@@ -147,7 +148,7 @@ function Frontespizio({ c }: { c: SimCase }) {
       <h3>Dati del paziente</h3>
       <dl className="cc-grid">
         <div><dt>Nome</dt><dd>{c.patient.name}</dd></div>
-        <div><dt>Specie</dt><dd>{c.patient.species}</dd></div>
+        <div><dt>Specie</dt><dd>{speciesLabel(c.patient)}</dd></div>
         <div><dt>Razza</dt><dd>{c.patient.breed}</dd></div>
         <div><dt>Sesso</dt><dd>{c.patient.sex}</dd></div>
         <div><dt>Età</dt><dd>{c.patient.age}</dd></div>
@@ -357,7 +358,7 @@ export function ClinicalRecord({ onClose }: { onClose: () => void }) {
             <small>Ospedale veterinario didattico · Pronto Soccorso</small>
             <b>Cartella clinica n° {recordNumber(c)}</b>
             <span>
-              {c.patient.name} · {c.patient.species} {c.patient.breed} · {c.patient.sex.toLowerCase()} · {c.patient.age}
+              {c.patient.name} · {speciesLabel(c.patient)} {c.patient.breed} · {c.patient.sex.toLowerCase()} · {c.patient.age}
             </span>
           </div>
           <button className="s-x cc-close" onClick={onClose} aria-label="Chiudi la cartella">✕</button>

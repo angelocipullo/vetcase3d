@@ -45,7 +45,7 @@ Dati del caso: `src/sim/cases/birillo.ts`
 
 10. Hickman MA, Cox SR, Mahabir S, et al. Safety, pharmacokinetics and use of the novel NK-1 receptor antagonist maropitant (Cerenia) for the prevention of emesis and motion sickness in cats. J Vet Pharmacol Ther 2008;31(3):220-229.
 
-## Emanuele — cane, anemia immunomediata e sospetto linfoma
+## Nicola — cane, anemia immunomediata e sospetto linfoma
 
 Dati del caso: `src/sim/cases/nala.ts`
 

@@ -2,7 +2,7 @@ import { row, txt } from '../results';
 import { Phys, ResultRow, SimCase } from '../types';
 
 /**
- * EMANUELE — pitbull, maschio, 4 anni, 26 kg, mantello fulvo scuro.
+ * NICOLA — pitbull, maschio, 4 anni, 26 kg, mantello fulvo scuro.
  * Caso reale anonimizzato (ospedale veterinario universitario, settembre–ottobre 2026):
  * diarrea cronica, grave anemia non rigenerativa con componente immunomediata e linfoadenomegalia
  * generalizzata; citologia linfonodale "iperplasia linfoide atipica", sospetto linfoma.
@@ -33,12 +33,12 @@ function canineGasRows(p: Phys): ResultRow[] {
   ];
 }
 
-export const EMANUELE: SimCase = {
+export const NICOLA: SimCase = {
   id: 'nala',
   title: 'Diarrea cronica, gengive pallide e linfonodi ingrossati',
   difficulty: 2,
   arrival: '2026-09-25T10:19:00',
-  patient: { name: 'Emanuele', species: 'cane', breed: 'Pitbull', sex: 'Maschio', age: '4 anni', kg: KG, coat: 'fulvo scuro, pelo raso' },
+  patient: { name: 'Nicola', species: 'cane', breed: 'Pitbull', sex: 'Maschio', age: '4 anni', kg: KG, coat: 'fulvo scuro, pelo raso' },
   complaint:
     'diarrea cronica da fine giugno (feci molli alternate a diarrea liquida con sangue vivo), vomito sporadico. Già trattato altrove per ehrlichiosi e babesiosi, con ricovero ad agosto. Ora mangia, ma la proprietaria nota le gengive pallide.',
   cast: {
@@ -58,7 +58,7 @@ export const EMANUELE: SimCase = {
     trcSec: 2,
     loc: 'vigile',
     locDescription:
-      'Emanuele entra scodinzolando, annusa tutto l’ambulatorio e si lascia visitare tranquillamente. È vigile e attivo, risponde subito quando lo chiami.',
+      'Nicola entra scodinzolando, annusa tutto l’ambulatorio e si lascia visitare tranquillamente. È vigile e attivo, risponde subito quando lo chiami.',
     sbp: 130,
   },
 
@@ -67,18 +67,18 @@ export const EMANUELE: SimCase = {
       kind: 'narrative',
       id: 'arrivo',
       phase: 'Accettazione',
-      title: 'Una paziente con una lunga storia',
+      title: 'Un paziente con una lunga storia',
       body:
-        'Venerdì 25 settembre, ore 10:19. Entra una signora con Emanuele, pitbull maschio di 4 anni, fulvo scuro, 26 kg. Ha con sé una cartellina piena di referti di altre strutture.\n\n«Da fine giugno ha diarrea e vomito. L’hanno curato per ehrlichia e babesia, ha preso il cortisone, ad agosto è stato pure ricoverato… ma la diarrea non passa: a volte è liquida, con sangue rosso.»\n\n«Adesso mangia, però guardi le gengive: sono bianche.»',
+        'Venerdì 25 settembre, ore 10:19. Entra una signora con Nicola, pitbull maschio di 4 anni, fulvo scuro, 26 kg. Ha con sé una cartellina piena di referti di altre strutture.\n\n«Da fine giugno ha diarrea e vomito. L’hanno curato per ehrlichia e babesia, ha preso il cortisone, ad agosto è stato pure ricoverato… ma la diarrea non passa: a volte è liquida, con sangue rosso.»\n\n«Adesso mangia, però guardi le gengive: sono bianche.»',
       bullets: ['Difficoltà media.', 'Una storia lunga e piena di diagnosi altrui: rimettila in ordine prima di ripetere esami.'],
-      cta: 'Prendi in carico Emanuele',
+      cta: 'Prendi in carico Nicola',
     },
     {
       kind: 'quiz',
       id: 'primo',
       phase: 'Accettazione',
       title: 'Da dove parti?',
-      question: 'Emanuele è vigile e stabile, ma porta mesi di diagnosi e terapie diverse. Qual è la prima cosa da fare?',
+      question: 'Nicola è vigile e stabile, ma porta mesi di diagnosi e terapie diverse. Qual è la prima cosa da fare?',
       points: 10,
       options: [
         { id: 'a', text: 'Esegui anamnesi ed EOG', bold: true, score: 1, feedback: 'Corretto: nei pazienti cronici “già visti da tutti” il dato nuovo spesso emerge da un esame obiettivo fatto bene. Qui i linfonodi fanno la differenza.' },
@@ -127,7 +127,7 @@ export const EMANUELE: SimCase = {
       id: 'eog',
       phase: 'Esame clinico',
       title: 'Esame obiettivo generale',
-      intro: 'Emanuele è collaborativo: compila la scheda con le prove pratiche.',
+      intro: 'Nicola è collaborativo: compila la scheda con le prove pratiche.',
       required: ['temp', 'polso', 'resp', 'mucose', 'trc', 'loc'],
       optional: ['pa'],
       points: 20,
@@ -174,7 +174,7 @@ export const EMANUELE: SimCase = {
         urine: { rel: 'useful', why: 'Storia di glomerulonefrite: proteinuria (UPC).' },
         rx: { rel: 'useful', why: 'Linfonodi intratoracici e polmoni, per la stadiazione.' },
         pa: { rel: 'useful', why: 'Glomerulonefrite: la pressione va controllata.' },
-        gruppo: { rel: 'neutral', why: 'Emanuele è stabile e compensato: per ora non serve una trasfusione.' },
+        gruppo: { rel: 'neutral', why: 'Nicola è stabile e compensato: per ora non serve una trasfusione.' },
         emogas: { rel: 'neutral', why: 'Paziente stabile, nessun disturbo acido-base sospetto.' },
         ecg: { rel: 'neutral', why: 'Polso ritmico, auscultazione normale.' },
         endoscopia: { rel: 'inappropriate', why: 'Richiede anestesia con un ematocrito al 17%: prima l’anemia, poi eventualmente le biopsie intestinali.' },
@@ -188,7 +188,7 @@ export const EMANUELE: SimCase = {
       id: 'rigenerativa',
       phase: 'Ragionamento',
       title: 'Leggi l’emocromo',
-      context: 'HCT 16,7% · RBC 2,74 M/µL · Hb 6,5 g/dL · MCV 60,8 fL · MCHC 38,9 g/dL (↑) · reticolociti 32 K/µL* · PLT 136 K/µL · WBC 10,93 K/µL (linfociti 10,4%)',
+      context: 'HCT 16,7% · RBC 2,74 M/µL · Hb 6,5 g/dL · MCV 60,8 fL · MCHC 38,9 g/dL (↑) · reticolociti 32 K/µL · PLT 136 K/µL · WBC 10,93 K/µL (linfociti 10,4%)',
       question: 'Come classifichi questa anemia?',
       points: 15,
       options: [
@@ -213,10 +213,10 @@ export const EMANUELE: SimCase = {
         { id: 'a', text: 'Conferma una componente immunomediata: ora cerco una causa scatenante (neoplasia, infezione, farmaci)', score: 1, feedback: 'Esatto. Un’anemia immunomediata si dice primaria solo dopo aver escluso le cause secondarie, e qui c’è una linfoadenomegalia generalizzata da spiegare.' },
         { id: 'b', text: 'È un’anemia immunomediata primaria: il caso è chiuso', score: 0.3, feedback: 'Troppo presto: i linfonodi ingrossati vanno spiegati prima di parlare di forma idiopatica.' },
         { id: 'c', text: 'Esclude un linfoma', score: 0, feedback: 'Al contrario: il linfoma è una delle cause più note di anemia immunomediata secondaria.' },
-        { id: 'd', text: 'È un falso positivo da trasfusioni precedenti', score: 0, feedback: 'Emanuele non è mai stato trasfuso.' },
+        { id: 'd', text: 'È un falso positivo da trasfusioni precedenti', score: 0, feedback: 'Nicola non è mai stato trasfuso.' },
       ],
       explanation:
-        'Cause di anemia immunomediata secondaria nel cane: neoplasie (soprattutto linfoma), infezioni (Babesia, Ehrlichia, Leishmania, Anaplasma), farmaci, vaccinazioni recenti. *Coombs simulato: nei documenti è richiesto il 29/09 e la visita del 30/10 parla di anemia immunomediata.',
+        'Cause di anemia immunomediata secondaria nel cane: neoplasie (soprattutto linfoma), infezioni (Babesia, Ehrlichia, Leishmania, Anaplasma), farmaci, vaccinazioni recenti.',
     },
     {
       kind: 'quiz',
@@ -231,7 +231,7 @@ export const EMANUELE: SimCase = {
         { id: 'a', text: 'Biopsia escissionale di un linfonodo per istologia e immunoistochimica (± PARR per la clonalità), prima di iniziare il cortisone', score: 1, feedback: 'Corretto: è il consiglio del patologo. L’iperplasia atipica è una lesione borderline e solo l’istologia distingue un linfoma iniziale da una reazione.' },
         { id: 'b', text: 'È un linfoma: inizio subito il protocollo CHOP', score: 0.2, feedback: 'La citologia non è diagnostica: i blasti sono pochi e solo lievemente atipici. Prima la conferma.' },
         { id: 'c', text: 'È una reazione: nessun altro accertamento', score: 0, feedback: '“Atipica” vuol dire proprio che non si può escludere una neoplasia.' },
-        { id: 'd', text: 'Prednisolone immunosoppressivo e ricontrollo i linfonodi tra un mese', score: 0.2, feedback: 'Il cortisone può far regredire un linfoma e rendere poi illeggibile la biopsia. Ricorda che ad agosto Emanuele era migliorato con il prednisone: succede sia nell’anemia immunomediata sia nel linfoma.' },
+        { id: 'd', text: 'Prednisolone immunosoppressivo e ricontrollo i linfonodi tra un mese', score: 0.2, feedback: 'Il cortisone può far regredire un linfoma e rendere poi illeggibile la biopsia. Ricorda che ad agosto Nicola era migliorato con il prednisone: succede sia nell’anemia immunomediata sia nel linfoma.' },
       ],
       explanation: 'Iperplasia linfoide atipica = lesione borderline. Si ripete l’aspirato su altri linfonodi oppure si asporta un linfonodo intero per istologia e immunoistochimica. Prelevare prima di iniziare i corticosteroidi.',
     },
@@ -240,7 +240,7 @@ export const EMANUELE: SimCase = {
       id: 'piano',
       phase: 'Terapia',
       title: 'Piano terapeutico e nutrizionale',
-      question: 'Cosa imposti per Emanuele? (seleziona tutte le scelte corrette)',
+      question: 'Cosa imposti per Nicola? (seleziona tutte le scelte corrette)',
       multi: true,
       points: 20,
       options: [
@@ -251,7 +251,7 @@ export const EMANUELE: SimCase = {
         { id: 'olio', text: 'Olio di salmone, mezzo cucchiaino a pasto', score: 1, feedback: 'Fonte di omega-3, utile nella dieta casalinga.' },
         { id: 'crudo', text: 'Tornare alla carne cruda, più “naturale”', score: 0, feedback: 'In un cane immunodepresso la carne cruda aumenta il rischio di Salmonella e altri patogeni.' },
         { id: 'vitb', text: 'Vitamine del gruppo B in vena per l’anemia', score: 0, feedback: 'Ha già avuto una reazione avversa e non c’è carenza dimostrata.' },
-        { id: 'trasf', text: 'Trasfusione immediata', score: 0, feedback: 'Emanuele è vigile, normocardico e compensato: oggi la trasfusione non è indicata.' },
+        { id: 'trasf', text: 'Trasfusione immediata', score: 0, feedback: 'Nicola è vigile, normocardico e compensato: oggi la trasfusione non è indicata.' },
       ],
       after: [{ kind: 'flag', flag: 'terapia' }],
       explanation: 'Trattare l’anemia immunomediata senza perdere la diagnosi di fondo, proteggere dal tromboembolismo, monitorare la risposta e rendere completa la dieta casalinga.',
@@ -400,12 +400,12 @@ export const EMANUELE: SimCase = {
       : ['Mucose pallide', 'Linfonodi retrofaringei e prescapolari aumentati di volume, bilateralmente', 'Vigile e attivo, buona condizione corporea', 'Feci molli con sangue rosso vivo'],
 
   realCase: [
-    { date: 'giugno–agosto 2026', text: 'Altra struttura. Da fine giugno vomito, diarrea, anoressia, abbattimento (alimentata con carne cruda). Titolazioni ehrlichia e babesia 1:80: antibiotico e fluidoterapia (reazione avversa a vitamine B EV). A luglio anemia lieve, leucocitosi, piastrinopenia; eco: enteropatia infiammatoria, steatosi epatica, glomerulonefrite. Poi grave ipocalcemia, PCR infettive negative, 8–10 giorni di prednisone con miglioramento. A metà agosto ricovero per stato infiammatorio multiorgano, anemia non rigenerativa, ALT alta.' },
-    { date: '25/09/2026', text: 'Prima visita: vigile, BCS 5/9, 26 kg, T 38,5 °C, polso 100. Mucose pallide, linfoadenomegalia generalizzata (retrofaringei e prescapolari), diarrea. Emocromo: HCT 16,7%, Hb 6,5 g/dL. Biochimico: enzimi epatici aumentati, lieve iperglobulinemia. Coprologico FLOTAC negativo.' },
-    { date: '29/09/2026', text: 'Controllo: anemia grave non rigenerativa. Eco: epato-splenomegalia, lieve versamento, pancreas iperecogeno con amilasi e lipasi DGGR normali. Coagulazione negativa. PCR 6 in 1 su sangue e PCR Leishmania su aspirato linfonodale negative. Richiesto il test di Coombs. Citologia del linfonodo prescapolare destro: iperplasia linfoide atipica; consigliati istologia e immunoistochimica.' },
-    { date: '14/10/2026', text: 'Emocromo: HCT 22,2%, leucociti 39,5 K/µL (neutrofilia e monocitosi), PLT 115 K/µL.' },
-    { date: '21/10/2026', text: 'Emocromo: HCT 24,0%, reticolociti 152 K/µL (anemia rigenerativa), Retic-HGB 20,2 pg (ferro poco disponibile), leucociti 19,1, PLT 91.' },
-    { date: '30/10/2026', text: 'Emocromo: HCT 30,1%, reticolociti 133 K/µL, leucociti 11,5, PLT 184. Visita nutrizionale: 24,3 kg, BCS 4/9, “anemia immunomediata, sospetto linfoma”; dieta casalinga da bilanciare, olio di salmone mezzo cucchiaino a pasto.' },
+    { date: 'Prima della visita', text: 'In un’altra clinica, da fine giugno: vomito, diarrea, anoressia, abbattimento (alimentato con carne cruda). Titolazioni ehrlichia e babesia 1:80: antibiotico e fluidoterapia (reazione avversa a vitamine B EV). A luglio anemia lieve, leucocitosi, piastrinopenia; eco: enteropatia infiammatoria, steatosi epatica, glomerulonefrite. Poi grave ipocalcemia, PCR infettive negative, 8–10 giorni di prednisone con miglioramento. A metà agosto ricovero per stato infiammatorio multiorgano, anemia non rigenerativa, ALT alta.' },
+    { date: 'Giorno 1', text: 'Prima visita: vigile, BCS 5/9, 26 kg, T 38,5 °C, polso 100. Mucose pallide, linfoadenomegalia generalizzata (retrofaringei e prescapolari), diarrea. Emocromo: HCT 16,7%, Hb 6,5 g/dL. Biochimico: enzimi epatici aumentati, lieve iperglobulinemia. Coprologico FLOTAC negativo.' },
+    { date: 'Giorno 5', text: 'Controllo: anemia grave non rigenerativa. Eco: epato-splenomegalia, lieve versamento, pancreas iperecogeno con amilasi e lipasi DGGR normali. Coagulazione negativa. PCR 6 in 1 su sangue e PCR Leishmania su aspirato linfonodale negative. Richiesto il test di Coombs. Citologia del linfonodo prescapolare destro: iperplasia linfoide atipica; consigliati istologia e immunoistochimica.' },
+    { date: 'Giorno 20', text: 'Emocromo: HCT 22,2%, leucociti 39,5 K/µL (neutrofilia e monocitosi), PLT 115 K/µL.' },
+    { date: 'Giorno 27', text: 'Emocromo: HCT 24,0%, reticolociti 152 K/µL (anemia rigenerativa), Retic-HGB 20,2 pg (ferro poco disponibile), leucociti 19,1, PLT 91.' },
+    { date: 'Giorno 36', text: 'Emocromo: HCT 30,1%, reticolociti 133 K/µL, leucociti 11,5, PLT 184. Visita nutrizionale: 24,3 kg, BCS 4/9, “anemia immunomediata, sospetto linfoma”; dieta casalinga da bilanciare, olio di salmone mezzo cucchiaino a pasto.' },
   ],
   finalDiagnosis: 'Anemia immunomediata secondaria con iperplasia linfoide atipica: sospetto linfoma, da confermare con istologia e immunoistochimica',
   diagnosisPoints: 20,

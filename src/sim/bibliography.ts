@@ -70,7 +70,7 @@ export const BIB_GIUSY: BibSection[] = [
   },
 ];
 
-export const BIB_EMANUELE: BibSection[] = [
+export const BIB_NICOLA: BibSection[] = [
   {
     title: 'Anemia immunomediata: diagnosi e terapia',
     refs: [
@@ -115,7 +115,7 @@ export const BIB_EMANUELE: BibSection[] = [
 const BY_CASE: Record<string, BibSection[]> = {
   michele: BIB_MEMI,
   birillo: BIB_GIUSY,
-  nala: BIB_EMANUELE,
+  nala: BIB_NICOLA,
 };
 
 /** Bibliografia completa del caso: prima le fonti specifiche, poi quelle comuni. */

@@ -329,7 +329,8 @@ export type SpriteSpec =
       /** Baffi dello stesso colore dei capelli. */
       mustache?: boolean;
     }
-  | { kind: 'cat'; fur: string; dark: string; eyes: string; muzzle?: string }
+  /** `patch` = terzo colore delle macchie (gatta tricolore: fondo bianco, macchie nere e rosse). */
+  | { kind: 'cat'; fur: string; dark: string; eyes: string; muzzle?: string; patch?: string }
   /** Cane a orecchie corte/ripiegate (es. pitbull); `blaze` = lista bianca su fronte e muso. */
   | { kind: 'dog'; fur: string; dark: string; eyes: string; muzzle?: string; blaze?: boolean };
 

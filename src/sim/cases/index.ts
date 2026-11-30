@@ -2,10 +2,10 @@ import { EXAMS } from '../exams';
 import { SimCase } from '../types';
 import { MEMI } from './michele';
 import { GIUSY } from './birillo';
-import { EMANUELE } from './nala';
+import { NICOLA } from './nala';
 
 /** Registro dei casi del simulatore. Per aggiungerne uno: crea il file e aggiungilo qui. */
-export const SIM_CASES: SimCase[] = [MEMI, EMANUELE, GIUSY];
+export const SIM_CASES: SimCase[] = [MEMI, NICOLA, GIUSY];
 
 /**
  * Controlli di coerenza di un caso (pensati anche per casi generati automaticamente):

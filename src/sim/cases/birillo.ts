@@ -33,12 +33,12 @@ export const GIUSY: SimCase = {
   title: 'Vomito, andatura incoordinata e “non ci vede bene”',
   difficulty: 3,
   arrival: '2026-06-16T15:50:00',
-  patient: { name: 'Giusy', species: 'gatto', breed: 'Comune europeo', sex: 'Femmina sterilizzata', age: '7 anni', kg: KG, coat: 'tigrato, pelo corto' },
+  patient: { name: 'Giusy', species: 'gatto', breed: 'Comune europea', sex: 'Femmina sterilizzata', age: '7 anni', kg: KG, coat: 'tricolore, pelo corto' },
   complaint:
     'tre episodi di vomito da ieri pomeriggio, poi ha iniziato a deambulare male; la proprietaria sospetta che non veda bene. Nei video la gatta presenta ventroflessione del collo e incoordinazione motoria.',
   cast: {
     owner: { name: 'Proprietaria', sprite: { kind: 'human', skin: '#f1c7a3', hair: '#5b3a24', hairStyle: 'long', clothes: '#d6336c' } },
-    patient: { kind: 'cat', fur: '#a07850', dark: '#4a3424', eyes: '#94d82d', muzzle: '#e8d5bd' },
+    patient: { kind: 'cat', fur: '#f4ede2', dark: '#3a3330', patch: '#c8742c', eyes: '#94d82d', muzzle: '#ffffff' },
   },
   disease: { kg: KG, aldo: 1 },
   initialPhys: {
@@ -64,7 +64,7 @@ export const GIUSY: SimCase = {
       phase: 'Triage',
       title: 'Arrivo in Pronto Soccorso',
       body:
-        'Martedì 16 giugno, ore 15:50. La proprietaria entra di corsa con un trasportino. Dentro c’è Giusy, gatta comune europea tigrata, femmina sterilizzata di 7 anni, circa 5 kg.\n\n«Da ieri ha vomitato tre volte, poi ha cominciato a camminare male… e credo che non ci veda bene. Guardi questi video.»\n\nNei video Giusy tiene il collo piegato con il mento verso il petto (ventroflessione) e barcolla.',
+        'Martedì 16 giugno, ore 15:50. La proprietaria entra di corsa con un trasportino. Dentro c’è Giusy, gatta comune europea tricolore, femmina sterilizzata di 7 anni, circa 5 kg.\n\n«Da ieri ha vomitato tre volte, poi ha cominciato a camminare male… e credo che non ci veda bene. Guardi questi video.»\n\nNei video Giusy tiene il collo piegato con il mento verso il petto (ventroflessione) e barcolla.',
       bullets: ['Sei il medico di turno in PS.', 'Ogni scelta conta: il paziente cambia in base a quello che decidi.'],
       cta: 'Prendi in carico Giusy',
     },
@@ -306,7 +306,7 @@ export const GIUSY: SimCase = {
         pa: { rel: ctx.findings.pa || ctx.hasResult('pa') ? 'useful' : 'essential', why: 'L’ipertensione persistente è un criterio chiave.' },
         biochimico: { rel: 'useful', why: 'Azotemia e creatinina: escludere la malattia renale come causa.' },
         t4: { rel: 'useful', why: 'L’ipertiroidismo è una causa frequente di ipertensione nel gatto.' },
-        fivfelv: { rel: 'useful', why: 'Screening nel gatto ricoverato.' },
+        fivfelv: { rel: 'useful', why: 'Screening di routine nella gatta ricoverata.' },
         fondo: { rel: 'useful', why: 'Danno d’organo da ipertensione.' },
         ecocardio: { rel: 'useful', why: 'Danno cardiaco da ipertensione, utile prima dell’anestesia.' },
         emocromo: { rel: 'neutral', why: 'Già eseguito in PS.' },
@@ -361,7 +361,7 @@ export const GIUSY: SimCase = {
         { id: 'pred', text: 'Prednisolone', score: 0, feedback: 'Non indicato e peggiora ipertensione e ritenzione di sodio.' },
       ],
       explanation:
-        'Attenzione: lo spironolattone trattiene il potassio. Quando il farmaco agisce (in pratica dopo qualche giorno; nel simulatore ~12 h) l’integrazione di KCl va ridotta in base agli emogas di controllo, altrimenti rischi l’iperkaliemia.',
+        'Attenzione: lo spironolattone trattiene il potassio. Quando il farmaco agisce (qui dopo circa 12 ore; nella pratica clinica possono servire alcuni giorni) l’integrazione di KCl va ridotta in base agli emogas di controllo, altrimenti rischi l’iperkaliemia.',
     },
     {
       kind: 'monitor',
@@ -528,12 +528,12 @@ export const GIUSY: SimCase = {
   ct: { slices: 30, lesion: { side: 'sx', from: 9, to: 15, cx: 192, cy: 178, r: 20, label: 'Surrene sinistro: 1,84 × 1,58 cm, cavitazioni ipodense' } },
 
   realCase: [
-    { date: '16/06/2026', text: 'PS: T 39,2 °C, polso ritmico, FR 20, mucose normali, TRC 2 s, ottundimento. Ematologia, biochimico ed emogas; Eco-FAST negativo. Terapia: maropitant e integrazione di KCl. Stabile, trasferita in terapia intensiva.' },
-    { date: '17/06/2026', text: 'Persistono ventroflessione del collo, debolezza, ipokaliemia e ipertensione. Azotemia 55, creatinina 1,6, T4 1,55 (norma), FIV/FeLV negativi, richiesti aldosterone ed ecografia addominale. Sospetto di sindrome di Conn: amlodipina, spironolattone 2 mg/kg BID, KCl in fluidoterapia. Ultimo emogas: alcalosi rientrata, K⁺ 2,4, Na⁺ ai limiti alti.' },
-    { date: '06/07/2026', text: 'Controllo cardiologico pre-anestetico (neoformazione surrenalica): FC 200, ECG nella norma, lieve ipertrofia concentrica del VS senza SAM.' },
-    { date: '13–15/07/2026', text: 'Degenza: azotemia 80 → 59 mg/dL, creatinina 2,8 → 2,12 mg/dL. Terapia: amlodipina, spironolattone, potassio orale, maropitant.' },
-    { date: '22/07/2026', text: 'TC total body: lesione neoplastica del surrene sn (1,84 × 1,58 cm), dubbio microadenoma ipofisario, cardiomiopatia ipertrofica, fango biliare, insufficienza renale.' },
-    { date: '24/07/2026', text: 'Urine: PS 1010, proteine +, UPC 0,10.' },
+    { date: 'Giorno 1', text: 'Pronto Soccorso: T 39,2 °C, polso ritmico, FR 20, mucose normali, TRC 2 s, ottundimento. Ematologia, biochimico ed emogas; Eco-FAST negativo. Terapia: maropitant e integrazione di KCl. Stabile, trasferita in terapia intensiva.' },
+    { date: 'Giorno 2', text: 'Persistono ventroflessione del collo, debolezza, ipokaliemia e ipertensione. Azotemia 55, creatinina 1,6, T4 1,55 (norma), FIV/FeLV negativi, richiesti aldosterone ed ecografia addominale. Sospetto di sindrome di Conn: amlodipina, spironolattone 2 mg/kg BID, KCl in fluidoterapia. Ultimo emogas: alcalosi rientrata, K⁺ 2,4, Na⁺ ai limiti alti.' },
+    { date: 'Giorno 21', text: 'Controllo cardiologico pre-anestetico (neoformazione surrenalica): FC 200, ECG nella norma, lieve ipertrofia concentrica del VS senza SAM.' },
+    { date: 'Giorni 28–30', text: 'Degenza: azotemia 80 → 59 mg/dL, creatinina 2,8 → 2,12 mg/dL. Terapia: amlodipina, spironolattone, potassio orale, maropitant.' },
+    { date: 'Giorno 37', text: 'TC total body: lesione neoplastica del surrene sn (1,84 × 1,58 cm), dubbio microadenoma ipofisario, cardiomiopatia ipertrofica, fango biliare, insufficienza renale.' },
+    { date: 'Giorno 39', text: 'Urine: PS 1010, proteine +, UPC 0,10.' },
   ],
   finalDiagnosis: 'Iperaldosteronismo primario (sindrome di Conn) da neoplasia del surrene sinistro',
   diagnosisPoints: 20,

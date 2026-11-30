@@ -30,7 +30,7 @@ Sei aree (`src/sim/scoring.ts`): ragionamento clinico, anamnesi, esame clinico, 
 | Caso | Difficoltà | Origine | Diagnosi |
 |---|---|---|---|
 | Memi (`cases/michele.ts`) | facile | generato | FeLV progressiva con anemia non rigenerativa ([docs/michele.md](michele.md)) |
-| Emanuele (`cases/nala.ts`) | media | reale, anonimizzato | anemia immunomediata secondaria con iperplasia linfoide atipica, sospetto linfoma ([docs/nala.md](nala.md)) |
+| Nicola (`cases/nala.ts`) | media | reale, anonimizzato | anemia immunomediata secondaria con iperplasia linfoide atipica, sospetto linfoma ([docs/nala.md](nala.md)) |
 | Giusy (`cases/birillo.ts`) | difficile | reale, anonimizzato | iperaldosteronismo primario ([docs/birillo.md](birillo.md)) |
 
 ## Interfaccia in stile RPG

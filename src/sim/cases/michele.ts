@@ -18,11 +18,11 @@ export const MEMI: SimCase = {
   difficulty: 1,
   generated: true,
   arrival: '2026-09-03T10:20:00',
-  patient: { name: 'Memi', species: 'gatto', breed: 'Europeo', sex: 'Femmina intera', age: '3 anni', kg: KG, coat: 'rosso tigrato' },
+  patient: { name: 'Memi', species: 'gatto', breed: 'Europea', sex: 'Femmina intera', age: '3 anni', kg: KG, coat: 'tricolore (bianco, rosso e nero)' },
   complaint: 'da circa cinque giorni è abbattuta, mangia pochissimo e dorme tutto il giorno. Il proprietario ha notato che “ha la bocca pallida” e che respira veloce.',
   cast: {
     owner: { name: 'Proprietario', sprite: { kind: 'human', skin: '#e0ac86', hair: '#1f1f1f', hairStyle: 'short', clothes: '#1c7ed6' } },
-    patient: { kind: 'cat', fur: '#e8913a', dark: '#a8551c', eyes: '#fcc419', muzzle: '#fbe3c4' },
+    patient: { kind: 'cat', fur: '#f7f1e8', dark: '#2b2523', patch: '#e8913a', eyes: '#fcc419', muzzle: '#ffffff' },
   },
   disease: { kg: KG, aldo: 0, hrBase: 235, rrBase: 42 },
   initialPhys: {
@@ -48,7 +48,7 @@ export const MEMI: SimCase = {
       phase: 'Triage',
       title: 'Arrivo in Pronto Soccorso',
       body:
-        'Giovedì 3 settembre, ore 10:20. Un ragazzo appoggia sul bancone un trasportino. Dentro c’è Memi, gatta europea rossa tigrata, femmina non sterilizzata di 3 anni.\n\n«Da quasi una settimana è giù, mangia pochissimo e dorme sempre. Stamattina gli ho guardato la bocca ed è bianca. E respira veloce anche da fermo.»',
+        'Giovedì 3 settembre, ore 10:20. Un ragazzo appoggia sul bancone un trasportino. Dentro c’è Memi, gatta europea tricolore, femmina non sterilizzata di 3 anni.\n\n«Da quasi una settimana è giù, mangia pochissimo e dorme sempre. Stamattina gli ho guardato la bocca ed è bianca. E respira veloce anche da fermo.»',
       bullets: ['Caso più semplice: concentrati sull’inquadramento.', 'Ragiona con calma su ogni scelta.'],
       cta: 'Prendi in carico Memi',
     },
