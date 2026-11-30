@@ -14,8 +14,8 @@ export const BIB_OUTPUT = 'docs/BIBLIOGRAFIA.md';
 
 /** Blocchi della bibliografia, nell'ordine in cui compaiono nel documento. */
 const BLOCKS = [
-  { name: 'BIB_ALESSANDRO', title: 'Alessandro — gatto, anemia non rigenerativa da FeLV', file: 'src/sim/cases/michele.ts' },
-  { name: 'BIB_RAFFAELE', title: 'Raffaele — gatto, ipokaliemia e iperaldosteronismo primario', file: 'src/sim/cases/birillo.ts' },
+  { name: 'BIB_MEMI', title: 'Memi — gatta, anemia non rigenerativa da FeLV', file: 'src/sim/cases/michele.ts' },
+  { name: 'BIB_GIUSY', title: 'Giusy — gatta, ipokaliemia e iperaldosteronismo primario', file: 'src/sim/cases/birillo.ts' },
   { name: 'BIB_EMANUELE', title: 'Emanuele — cane, anemia immunomediata e sospetto linfoma', file: 'src/sim/cases/nala.ts' },
   { name: 'BIB_GENERAL', title: 'Fonti comuni a tutti i casi', file: null },
 ];

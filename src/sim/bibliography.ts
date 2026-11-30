@@ -19,7 +19,7 @@ export const BIB_GENERAL: BibSection = {
   ],
 };
 
-export const BIB_ALESSANDRO: BibSection[] = [
+export const BIB_MEMI: BibSection[] = [
   {
     title: 'FeLV e FIV: test, interpretazione e gestione',
     refs: [
@@ -41,7 +41,7 @@ export const BIB_ALESSANDRO: BibSection[] = [
   },
 ];
 
-export const BIB_RAFFAELE: BibSection[] = [
+export const BIB_GIUSY: BibSection[] = [
   {
     title: 'Ipokaliemia, integrazione di KCl e scala di Greco',
     refs: [
@@ -113,8 +113,8 @@ export const BIB_EMANUELE: BibSection[] = [
 ];
 
 const BY_CASE: Record<string, BibSection[]> = {
-  michele: BIB_ALESSANDRO,
-  birillo: BIB_RAFFAELE,
+  michele: BIB_MEMI,
+  birillo: BIB_GIUSY,
   nala: BIB_EMANUELE,
 };
 

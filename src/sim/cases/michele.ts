@@ -2,24 +2,24 @@ import { bloodGasRows, row, txt } from '../results';
 import { SimCase } from '../types';
 
 /**
- * ALESSANDRO — gatto europeo, maschio intero, 3 anni, 4,2 kg.
+ * MEMI — gatta europea, femmina intera, 3 anni, 4,2 kg.
  * Caso INTERAMENTE GENERATO a scopo didattico (nessuna documentazione reale):
  * infezione progressiva da FeLV con anemia non rigenerativa grave.
- * Più semplice di Raffaele: niente pompa né terapia intensiva; il nucleo è riconoscere l'anemia,
+ * Più semplice di Giusy: niente pompa né terapia intensiva; il nucleo è riconoscere l'anemia,
  * capire che non è rigenerativa, interpretare il test FeLV, trasfondere in sicurezza e gestire
  * l'infezione (isolamento, conviventi, prognosi). Vedi docs/michele.md.
  */
 
 const KG = 4.2;
 
-export const ALESSANDRO: SimCase = {
+export const MEMI: SimCase = {
   id: 'michele',
-  title: 'Gatto abbattuto che non mangia da giorni',
+  title: 'Gatta abbattuta che non mangia da giorni',
   difficulty: 1,
   generated: true,
   arrival: '2026-09-03T10:20:00',
-  patient: { name: 'Alessandro', species: 'gatto', breed: 'Europeo', sex: 'Maschio intero', age: '3 anni', kg: KG, coat: 'rosso tigrato' },
-  complaint: 'da circa cinque giorni è abbattuto, mangia pochissimo e dorme tutto il giorno. Il proprietario ha notato che “ha la bocca pallida” e che respira veloce.',
+  patient: { name: 'Memi', species: 'gatto', breed: 'Europeo', sex: 'Femmina intera', age: '3 anni', kg: KG, coat: 'rosso tigrato' },
+  complaint: 'da circa cinque giorni è abbattuta, mangia pochissimo e dorme tutto il giorno. Il proprietario ha notato che “ha la bocca pallida” e che respira veloce.',
   cast: {
     owner: { name: 'Proprietario', sprite: { kind: 'human', skin: '#e0ac86', hair: '#1f1f1f', hairStyle: 'short', clothes: '#1c7ed6' } },
     patient: { kind: 'cat', fur: '#e8913a', dark: '#a8551c', eyes: '#fcc419', muzzle: '#fbe3c4' },
@@ -37,7 +37,7 @@ export const ALESSANDRO: SimCase = {
     trcSec: 2,
     loc: 'vigile',
     locDescription:
-      'Alessandro è accucciato nel trasportino, ma quando lo chiami alza subito la testa, ti segue con lo sguardo e reagisce normalmente quando lo tocchi. È solo molto stanco.',
+      'Memi è accucciata nel trasportino, ma quando la chiami alza subito la testa, ti segue con lo sguardo e reagisce normalmente quando la tocchi. È solo molto stanca.',
     sbp: 125,
   },
 
@@ -48,22 +48,22 @@ export const ALESSANDRO: SimCase = {
       phase: 'Triage',
       title: 'Arrivo in Pronto Soccorso',
       body:
-        'Giovedì 3 settembre, ore 10:20. Un ragazzo appoggia sul bancone un trasportino. Dentro c’è Alessandro, gatto europeo rosso tigrato, maschio non castrato di 3 anni.\n\n«Da quasi una settimana è giù, mangia pochissimo e dorme sempre. Stamattina gli ho guardato la bocca ed è bianca. E respira veloce anche da fermo.»',
+        'Giovedì 3 settembre, ore 10:20. Un ragazzo appoggia sul bancone un trasportino. Dentro c’è Memi, gatta europea rossa tigrata, femmina non sterilizzata di 3 anni.\n\n«Da quasi una settimana è giù, mangia pochissimo e dorme sempre. Stamattina gli ho guardato la bocca ed è bianca. E respira veloce anche da fermo.»',
       bullets: ['Caso più semplice: concentrati sull’inquadramento.', 'Ragiona con calma su ogni scelta.'],
-      cta: 'Prendi in carico Alessandro',
+      cta: 'Prendi in carico Memi',
     },
     {
       kind: 'quiz',
       id: 'primo',
       phase: 'Triage',
       title: 'Prima mossa',
-      question: 'Alessandro respira veloce e ha la bocca pallida. Cosa fai per prima cosa?',
+      question: 'Memi respira veloce e ha la bocca pallida. Cosa fai per prima cosa?',
       points: 10,
       options: [
         { id: 'a', text: 'Esegui anamnesi ed EOG', bold: true, score: 1, feedback: 'Corretto: respira, vie aeree libere, nessun arresto. Un gatto anemico decompensa facilmente con lo stress: manipolazione minima.' },
-        { id: 'b', text: 'Lo immobilizzo e faccio subito un prelievo dalla giugulare', score: 0.3, feedback: 'Il prelievo servirà, ma prima anamnesi ed esame obiettivo. Un contenimento energico può farlo collassare.' },
+        { id: 'b', text: 'La immobilizzo e faccio subito un prelievo dalla giugulare', score: 0.3, feedback: 'Il prelievo servirà, ma prima anamnesi ed esame obiettivo. Un contenimento energico può farla collassare.' },
         { id: 'c', text: 'Radiografia del torace immediata in decubito dorsale', score: 0, feedback: 'Il decubito dorsale in un gatto dispnoico e anemico è pericoloso; e non è la prima cosa da fare.' },
-        { id: 'd', text: 'Antibiotico e lo rimando a casa', score: 0, feedback: 'Mucose pallide e tachipnea a riposo vanno inquadrate subito.' },
+        { id: 'd', text: 'Antibiotico e la rimando a casa', score: 0, feedback: 'Mucose pallide e tachipnea a riposo vanno inquadrate subito.' },
       ],
       explanation: 'Mucose pallide + tachipnea a riposo = possibile anemia grave: in questo paziente lo stress può bastare a scompensarlo.',
     },
@@ -72,14 +72,14 @@ export const ALESSANDRO: SimCase = {
       id: 'anamnesi',
       phase: 'Anamnesi',
       title: 'Anamnesi con il proprietario',
-      intro: 'Puoi fare 9 domande. Pensa a cosa può causare un’anemia in un gatto giovane che esce.',
+      intro: 'Puoi fare 9 domande. Pensa a cosa può causare un’anemia in una gatta giovane che esce.',
       budget: 9,
       points: 20,
       questions: [
         // 9 giuste
-        { id: 'esordio', topic: 'Decorso', weight: 'key', source: 'generato', q: 'Da quanto tempo lo vede così? È peggiorato in fretta?', a: 'Da una settimana circa, ma già da un mese era più pigro e dimagrito.' },
+        { id: 'esordio', topic: 'Decorso', weight: 'key', source: 'generato', q: 'Da quanto tempo la vede così? È peggiorato in fretta?', a: 'Da una settimana circa, ma già da un mese era più pigra e dimagrita.' },
         { id: 'lotte', topic: 'Contatti e lotte', weight: 'key', source: 'generato', q: 'Litiga con altri gatti? Torna con morsi o graffi?', a: 'Sì, sta fuori anche la notte e torna spesso con graffi e morsi: si picchia con i gatti del quartiere.' },
-        { id: 'vaccini', topic: 'Vaccinazioni e test', weight: 'key', source: 'generato', q: 'È vaccinato? Ha mai fatto il test per FIV e FeLV?', a: 'L’abbiamo preso per strada da piccolo. Mai vaccinato e mai fatto test.' },
+        { id: 'vaccini', topic: 'Vaccinazioni e test', weight: 'key', source: 'generato', q: 'È vaccinata? Ha mai fatto il test per FIV e FeLV?', a: 'L’abbiamo presa per strada da piccola. Mai vaccinata e mai fatto test.' },
         { id: 'conviventi', topic: 'Conviventi', weight: 'key', source: 'generato', q: 'Ci sono altri gatti in casa? Condividono ciotole e lettiera?', a: 'Sì, c’è Bianca, una gatta di 8 anni che non esce mai. Mangiano dalla stessa ciotola e usano la stessa lettiera.' },
         { id: 'terapie', topic: 'Terapie', weight: 'key', source: 'generato', q: 'Sta prendendo farmaci o integratori?', a: 'No, niente.' },
         { id: 'allergie', topic: 'Allergie', weight: 'key', source: 'generato', q: 'Ha allergie note a farmaci o alimenti?', a: 'No, che io sappia.' },
@@ -87,18 +87,18 @@ export const ALESSANDRO: SimCase = {
         { id: 'diarrea', topic: 'Feci e vomito', weight: 'key', source: 'generato', q: 'Ha diarrea, vomito o feci nere?', a: 'No, feci normali e niente vomito.' },
         { id: 'pupd', topic: 'Sete e urine', weight: 'key', source: 'generato', q: 'Beve più del solito? Di che colore sono le urine?', a: 'Beve come sempre, l’urina nella lettiera mi sembra normale, non scura.' },
         // 4 consigliate
-        { id: 'antiparassitari', topic: 'Antiparassitari', weight: 'useful', source: 'generato', q: 'Fa gli antiparassitari? Gli ha visto pulci o zecche?', a: 'L’ultimo antipulci è di un anno fa. In estate gli ho visto qualche pulce.' },
+        { id: 'antiparassitari', topic: 'Antiparassitari', weight: 'useful', source: 'generato', q: 'Fa gli antiparassitari? Le ha visto pulci o zecche?', a: 'L’ultimo antipulci è di un anno fa. In estate le ho visto qualche pulce.' },
         { id: 'traumi', topic: 'Traumi e sanguinamenti', weight: 'useful', source: 'generato', q: 'Ha avuto ferite che sanguinavano o traumi?', a: 'Solo i soliti graffi dalle lotte, niente di grave.' },
         { id: 'remota', topic: 'Anamnesi remota', weight: 'useful', source: 'generato', q: 'Ha avuto malattie in passato?', a: 'L’anno scorso un ascesso sul collo, curato con l’antibiotico. Per il resto niente.' },
         { id: 'bocca', topic: 'Cavo orale', weight: 'useful', source: 'generato', q: 'Ha la bocca arrossata, alito cattivo o fatica a masticare?', a: 'Ha un po’ di alito cattivo, ma quando ha fame mastica le crocchette senza problemi.' },
         // 7 sbagliate
-        { id: 'nome', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Perché l’avete chiamato Alessandro?', a: 'Come mio nonno, aveva lo stesso carattere!' },
+        { id: 'nome', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Perché l’avete chiamata Memi?', a: 'È il soprannome di mia nonna, ha lo stesso caratterino!' },
         { id: 'lettiera', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Che marca di lettiera usate?', a: 'Quella agglomerante del supermercato.' },
         { id: 'tiragraffi', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Ha un tiragraffi in casa?', a: 'Sì, ma preferisce il divano…' },
-        { id: 'erba', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Gli piace l’erba gatta?', a: 'Moltissimo, ci si rotola dentro.' },
-        { id: 'braccio', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Sta volentieri in braccio?', a: 'Solo quando decide lui!' },
+        { id: 'erba', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Le piace l’erba gatta?', a: 'Moltissimo, ci si rotola dentro.' },
+        { id: 'braccio', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Sta volentieri in braccio?', a: 'Solo quando decide lei!' },
         { id: 'chip', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Ha il microchip?', a: 'No, non l’abbiamo mai fatto.' },
-        { id: 'spazzola', topic: '—', weight: 'irrelevant', source: 'generato', q: 'Lo spazzolate ogni tanto?', a: 'Raramente, ha il pelo corto.' },
+        { id: 'spazzola', topic: '—', weight: 'irrelevant', source: 'generato', q: 'La spazzolate ogni tanto?', a: 'Raramente, ha il pelo corto.' },
       ],
     },
     {
@@ -106,7 +106,7 @@ export const ALESSANDRO: SimCase = {
       id: 'ps',
       phase: 'Scheda PS',
       title: 'Parametri base di Pronto Soccorso',
-      intro: 'Compila la scheda di PS con le prove pratiche. Manipolalo con calma.',
+      intro: 'Compila la scheda di PS con le prove pratiche. Manipolala con calma.',
       required: ['temp', 'polso', 'resp', 'mucose', 'trc', 'loc'],
       optional: ['pa'],
       points: 20,
@@ -116,7 +116,7 @@ export const ALESSANDRO: SimCase = {
       id: 'sospetto',
       phase: 'Ragionamento',
       title: 'Che cosa stai vedendo?',
-      context: 'Mucose pallide, tachicardia, tachipnea a riposo, febbre lieve. Gatto giovane, intero, che esce e litiga, mai vaccinato né testato.',
+      context: 'Mucose pallide, tachicardia, tachipnea a riposo, febbre lieve. Gatta giovane, intera, che esce e litiga, mai vaccinata né testata.',
       question: 'Qual è il problema principale da confermare subito?',
       points: 10,
       options: [
@@ -139,7 +139,7 @@ export const ALESSANDRO: SimCase = {
       ],
       relevance: {
         emocromo: { rel: 'essential', why: 'Ematocrito, reticolociti e indici: è l’esame chiave.' },
-        fivfelv: { rel: 'essential', why: 'In un gatto che esce, non vaccinato e anemico è obbligatorio.' },
+        fivfelv: { rel: 'essential', why: 'In una gatta che esce, non vaccinata e anemica è obbligatorio.' },
         biochimico: { rel: 'useful', why: 'Esclude IRC (anemia non rigenerativa) ed emolisi (bilirubina).' },
         gruppo: { rel: 'useful', why: 'Con un ematocrito così basso servirà una trasfusione: tipizzare subito fa risparmiare tempo.' },
         rx: { rel: 'useful', why: 'Cerca un linfoma mediastinico, frequente nei giovani gatti FeLV positivi.' },
@@ -182,9 +182,9 @@ export const ALESSANDRO: SimCase = {
       points: 15,
       options: [
         { id: 'a', text: 'Antigenemia FeLV: in un gatto con questi segni è probabile un’infezione progressiva, da confermare (PCR provirale o ripetizione)', score: 1, feedback: 'Corretto. Il p27 indica virus circolante; con anemia non rigenerativa e leucopenia l’infezione progressiva è molto probabile. La conferma serve per la prognosi e per i conviventi.' },
-        { id: 'b', text: 'Diagnosi definitiva di leucemia (tumore del sangue)', score: 0.1, feedback: 'FeLV è il virus, non la diagnosi di leucemia: il gatto può sviluppare linfoma o leucemia, ma il test non lo dice.' },
-        { id: 'c', text: 'Probabile falso positivo: il gatto è giovane', score: 0, feedback: 'I falsi positivi esistono, soprattutto in gatti sani di popolazioni a bassa prevalenza; qui il sospetto clinico è alto.' },
-        { id: 'd', text: 'Significa che è stato vaccinato contro FeLV', score: 0, feedback: 'Il vaccino non positivizza il test per l’antigene p27, e Alessandro non è mai stato vaccinato.' },
+        { id: 'b', text: 'Diagnosi definitiva di leucemia (tumore del sangue)', score: 0.1, feedback: 'FeLV è il virus, non la diagnosi di leucemia: la gatta può sviluppare linfoma o leucemia, ma il test non lo dice.' },
+        { id: 'c', text: 'Probabile falso positivo: la gatta è giovane', score: 0, feedback: 'I falsi positivi esistono, soprattutto in gatti sani di popolazioni a bassa prevalenza; qui il sospetto clinico è alto.' },
+        { id: 'd', text: 'Significa che è stata vaccinata contro FeLV', score: 0, feedback: 'Il vaccino non positivizza il test per l’antigene p27, e Memi non è mai stata vaccinata.' },
       ],
       explanation: 'Esiti dell’infezione da FeLV: abortiva, regressiva (provirus integrato, antigene negativo) e progressiva (antigene e provirus positivi, prognosi peggiore: anemia, linfoma, immunodepressione).',
     },
@@ -200,13 +200,13 @@ export const ALESSANDRO: SimCase = {
         { id: 'a', text: 'Tipizzare il gruppo sanguigno (A/B/AB) e fare il crossmatch', score: 1, feedback: 'Esatto: i gatti hanno alloanticorpi naturali. Un gatto di gruppo B che riceve sangue A può avere una reazione emolitica mortale già alla prima trasfusione.' },
         { id: 'b', text: 'Niente: alla prima trasfusione non servono test', score: 0, feedback: 'Vale (con riserve) nel cane, NON nel gatto: gli anticorpi anti-A dei gatti B sono naturali e potenti.' },
         { id: 'c', text: 'Desametasone per prevenire reazioni', score: 0, feedback: 'Non previene le reazioni emolitiche e immunodeprime un gatto già FeLV positivo.' },
-        { id: 'd', text: 'Integrare ferro per bocca e aspettare', score: 0, feedback: 'Non c’è carenza di ferro e il midollo non risponde: Alessandro ha bisogno di ossigeno adesso.' },
+        { id: 'd', text: 'Integrare ferro per bocca e aspettare', score: 0, feedback: 'Non c’è carenza di ferro e il midollo non risponde: Memi ha bisogno di ossigeno adesso.' },
       ],
       after: [
         { kind: 'flag', flag: 'transfused' },
         { kind: 'therapy', text: 'Trasfusione di sangue intero, gruppo A compatibile al crossmatch, 10 ml/kg' },
       ],
-      explanation: 'Alessandro è di gruppo A: riceve 10 ml/kg di sangue intero A compatibile al crossmatch. Dopo la trasfusione l’HCT sale al 19% e la tachipnea si risolve.',
+      explanation: 'Memi è di gruppo A: riceve 10 ml/kg di sangue intero A compatibile al crossmatch. Dopo la trasfusione l’HCT sale al 19% e la tachipnea si risolve.',
     },
     {
       kind: 'quiz',
@@ -217,13 +217,13 @@ export const ALESSANDRO: SimCase = {
       multi: true,
       points: 20,
       options: [
-        { id: 'isolare', text: 'Tenerlo in casa e separato da Bianca (ciotole e lettiere separate)', score: 1, feedback: 'La FeLV si trasmette con saliva e contatto stretto (ciotole, grooming).' },
+        { id: 'isolare', text: 'Tenerla in casa e separata da Bianca (ciotole e lettiere separate)', score: 1, feedback: 'La FeLV si trasmette con saliva e contatto stretto (ciotole, grooming).' },
         { id: 'testare', text: 'Testare Bianca per FeLV e FIV', score: 1, feedback: 'La convivente è esposta da tempo.' },
         { id: 'vaccinare', text: 'Se Bianca è negativa, vaccinarla contro la FeLV', score: 1, feedback: 'Protegge la convivente, anche se non al 100%: resta importante separarli.' },
-        { id: 'castrare', text: 'Castrazione (quando stabile) e vita in casa', score: 1, feedback: 'Riduce lotte e vagabondaggio, quindi trasmissione ad altri gatti e nuove infezioni.' },
+        { id: 'castrare', text: 'Sterilizzazione (quando stabile) e vita in casa', score: 1, feedback: 'Riduce vagabondaggio e lotte, quindi la trasmissione ad altri gatti e nuove infezioni; evita gravidanze, perché la FeLV passa anche ai gattini.' },
         { id: 'myco', text: 'Doxiciclina in attesa della PCR per Mycoplasma', score: 1, feedback: 'Ragionevole: i micoplasmi emotropi sono frequenti negli anemici FeLV positivi e peggiorano l’anemia.' },
         { id: 'eutanasia', text: 'Proporre subito l’eutanasia: con la FeLV non c’è nulla da fare', score: 0, feedback: 'No: molti gatti FeLV positivi vivono mesi o anni con buona qualità di vita. Si decide in base al decorso.' },
-        { id: 'vaccinoAlessandro', text: 'Vaccinare Alessandro contro la FeLV', score: 0, feedback: 'Inutile in un gatto già infetto.' },
+        { id: 'vaccinoMemi', text: 'Vaccinare Memi contro la FeLV', score: 0, feedback: 'Inutile in un gatto già infetto.' },
         { id: 'cortisone', text: 'Prednisolone ad alte dosi a lungo termine', score: 0, feedback: 'Senza una componente immunomediata dimostrata, immunodeprime un gatto già immunodepresso.' },
       ],
       explanation: 'La gestione del gatto FeLV positivo si basa su: controlli ogni 6 mesi, prevenzione delle infezioni secondarie, trattamento tempestivo delle complicazioni e tutela degli altri gatti.',
@@ -305,8 +305,8 @@ export const ALESSANDRO: SimCase = {
 
   observation: (ctx) =>
     ctx.flags.transfused
-      ? ['Mucose rosa pallido dopo la trasfusione', 'Respiro tranquillo, più reattivo', 'Mantello opaco, lieve dimagrimento']
-      : ['Mucose molto pallide', 'Respiro rapido anche a riposo', 'Abbattuto, si muove poco', 'Mantello opaco, lieve dimagrimento'],
+      ? ['Mucose rosa pallido dopo la trasfusione', 'Respiro tranquillo, più reattiva', 'Mantello opaco, lieve dimagrimento']
+      : ['Mucose molto pallide', 'Respiro rapido anche a riposo', 'Abbattuta, si muove poco', 'Mantello opaco, lieve dimagrimento'],
   realCase: [],
   finalDiagnosis: 'Infezione progressiva da FeLV con anemia grave non rigenerativa (macrocitica)',
   diagnosisPoints: 20,

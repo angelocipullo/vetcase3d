@@ -279,6 +279,28 @@ function renderInfo(body: string[]) {
   return out;
 }
 
+/** Mescola le domande evitando più di due domande dello stesso tipo (giusta/consigliata/sbagliata) di fila. */
+function mixQuestions(list: InterviewQuestion[], seed: string): InterviewQuestion[] {
+  const pool = stableShuffle(list, seed);
+  const out: InterviewQuestion[] = [];
+  // dopo aver tolto `pick`, il tipo più numeroso deve poter ancora essere distribuito senza tre di fila
+  const feasible = (pick: InterviewQuestion) => {
+    const rest = pool.filter((q) => q !== pick);
+    const counts = ['key', 'useful', 'irrelevant'].map((w) => rest.filter((q) => q.weight === w).length);
+    const max = Math.max(...counts);
+    return max <= 2 * (rest.length - max + 1);
+  };
+  while (pool.length) {
+    const n = out.length;
+    const run = n >= 2 && out[n - 1].weight === out[n - 2].weight ? out[n - 1].weight : null;
+    // ordine casuale; si salta solo ciò che creerebbe tre di fila o renderebbe impossibile mescolare il resto
+    const pick = pool.find((q) => q.weight !== run && feasible(q)) ?? pool.find((q) => q.weight !== run) ?? pool[0];
+    out.push(pick);
+    pool.splice(pool.indexOf(pick), 1);
+  }
+  return out;
+}
+
 /* ================================================================ anamnesi */
 export function InterviewView({ stage }: { stage: InterviewStage }) {
   const c = useSim((s) => s.caseDef)!;
@@ -290,7 +312,9 @@ export function InterviewView({ stage }: { stage: InterviewStage }) {
   // in ordine di domanda (asked è cronologico), non nell'ordine del caso
   const mine = asked.map((id) => stage.questions.find((q) => q.id === id)).filter((q): q is InterviewQuestion => !!q);
   const left = stage.budget - mine.length;
-  const remaining = stage.questions.filter((q) => !asked.includes(q.id));
+  // ordine mescolato a ogni partita: giuste, consigliate e sbagliate non sono mai raggruppate
+  const [order] = useState(() => mixQuestions(stage.questions, `${useSim.getState().seed}-${stage.id}-domande`));
+  const remaining = order.filter((q) => !asked.includes(q.id));
   const lastQ = mine[mine.length - 1];
   const owner = c.cast.owner;
 

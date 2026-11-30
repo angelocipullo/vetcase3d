@@ -6,7 +6,7 @@
 Fonti scientifiche da cui vengono i parametri clinici, i valori di riferimento, i farmaci con i loro dosaggi, le terapie e i protocolli usati nei casi del simulatore.
 Nel gioco le stesse fonti si aprono con il tasto **(f) Bibliografia**, accanto alle schede informative e nel debriefing di ogni caso.
 
-## Alessandro — gatto, anemia non rigenerativa da FeLV
+## Memi — gatta, anemia non rigenerativa da FeLV
 
 Dati del caso: `src/sim/cases/michele.ts`
 
@@ -23,7 +23,7 @@ Dati del caso: `src/sim/cases/michele.ts`
 
 4. Tasker S, Hofmann-Lehmann R, Belák S, et al. Haemoplasmosis in cats: European guidelines from the ABCD on prevention and management. J Feline Med Surg 2018;20(3):256-261.
 
-## Raffaele — gatto, ipokaliemia e iperaldosteronismo primario
+## Giusy — gatta, ipokaliemia e iperaldosteronismo primario
 
 Dati del caso: `src/sim/cases/birillo.ts`
 
